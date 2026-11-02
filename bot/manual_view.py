@@ -32,6 +32,7 @@ ALL_ELEMENTS = "__all__"
 NO_WEAPON = "__none__"  # placeholder value for the disabled weapon menu
 KEYCAPS = ["0️⃣", "1️⃣", "2️⃣", "3️⃣", "4️⃣", "5️⃣", "6️⃣"]
 MAX_TEAM = 12
+TIMEOUT_SECONDS = 600  # builder closes after 10 minutes without a click
 
 WEAPON_ORDER = {
     WeaponTier.SIGNATURE: 0,
@@ -56,11 +57,14 @@ def _page_options(
 
 class ManualCostView(discord.ui.View):
     def __init__(self, bot: CostBot, *, owner_id: int, guild_id: int | None) -> None:
-        super().__init__(timeout=600)
+        super().__init__(timeout=TIMEOUT_SECONDS)
         self.bot = bot
         self.owner_id = owner_id
         self.guild_id = guild_id
         self.message: discord.InteractionMessage | None = None
+        # Discord only lets an interaction edit its message for 15 minutes, so the timeout edit goes
+        # through the latest interaction that updated the builder rather than the original command.
+        self._last_interaction: discord.Interaction | None = None
 
         self.element: str | None = None
         self.char_page = 0
@@ -168,6 +172,7 @@ class ManualCostView(discord.ui.View):
     async def refresh(self, interaction: discord.Interaction) -> None:
         self.rebuild()
         await interaction.response.edit_message(embed=self.embed(), view=self)
+        self._last_interaction = interaction
 
     # ----- lifecycle ------------------------------------------------------------------------
 
@@ -183,11 +188,18 @@ class ManualCostView(discord.ui.View):
         for item in self.children:
             if isinstance(item, (discord.ui.Button, discord.ui.Select)):
                 item.disabled = True
-        if self.message is not None:
-            try:
-                await self.message.edit(view=self)
-            except discord.HTTPException:
-                pass
+        embed = self.embed()
+        embed.set_footer(
+            text=f"This builder closed after {TIMEOUT_SECONDS // 60} minutes without activity. "
+            "Run /cost manual to start a new one."
+        )
+        try:
+            if self._last_interaction is not None:
+                await self._last_interaction.edit_original_response(embed=embed, view=self)
+            elif self.message is not None:
+                await self.message.edit(embed=embed, view=self)
+        except discord.HTTPException:
+            log.info("Could not mark a timed-out builder as closed", exc_info=True)
 
     async def on_error(self, interaction: discord.Interaction, error: Exception, item: discord.ui.Item) -> None:
         log.exception("Error in manual cost view", exc_info=error)
