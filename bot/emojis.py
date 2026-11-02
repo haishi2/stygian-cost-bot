@@ -4,6 +4,7 @@ Select-menu options can only show Discord emojis, not image URLs, so each icon i
 as an application emoji and reused on later start-ups.
 
 Emoji names (Discord allows [A-Za-z0-9_], 2-32 chars):
+    element         el_<ambr element>          el_fire, el_water, el_wind, el_electric, ...
     character       c_<ambr id>                c_10000046, c_10000005_anemo
     weapon          w_<weapon id>              w_13501
     constellation   con_<ambr id>_<1-6>        con_10000046_1, con_10000005_anemo_6
@@ -28,9 +29,14 @@ log = logging.getLogger(__name__)
 
 MAX_EMOJI_BYTES = 256 * 1024
 MAX_APPLICATION_EMOJIS = 2000
-MANAGED_PREFIXES = ("c_", "w_", "con_")
+MANAGED_PREFIXES = ("el_", "c_", "w_", "con_")
+ELEMENT_ICON_URL = "https://gi.yatta.moe/assets/UI/UI_Buff_Element_{}.png"
 # Both Traveler twins share constellation icons, so only Aether's (10000005) are uploaded.
 _TWIN_ID = ("10000007", "10000005")
+
+
+def element_emoji_name(element: str) -> str:
+    return f"el_{element.lower()}"
 
 
 def character_emoji_name(ambr_id: str) -> str:
@@ -59,7 +65,10 @@ class EmojiRegistry:
 
     def wanted(self, data: GameData) -> dict[str, str]:
         """Emoji name -> icon URL for everything the current game data needs, in upload priority order."""
-        wanted = {character_emoji_name(c.id): c.icon_url for c in data.characters}
+        # Manekin/Manekina have no element ("None"), so there is no icon for it.
+        elements = sorted({c.element for c in data.characters} - {"None"})
+        wanted = {element_emoji_name(e): ELEMENT_ICON_URL.format(e) for e in elements}
+        wanted |= {character_emoji_name(c.id): c.icon_url for c in data.characters}
         wanted |= {weapon_emoji_name(w.id): w.icon_url for w in data.weapons}
         for c in data.characters:
             for n, con in enumerate(c.constellations, start=1):

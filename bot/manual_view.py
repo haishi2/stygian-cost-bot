@@ -17,6 +17,7 @@ import discord
 
 from .costs import BuildInput, WeaponTier, calculate, constellation_costs, fmt, norm, weapon_cost
 from .embeds import breakdown_embed
+from .emojis import element_emoji_name
 from .gamedata import ELEMENTS, TRAVELER_IDS, WEAPON_TYPES, CharacterInfo, WeaponInfo
 
 if TYPE_CHECKING:
@@ -239,10 +240,15 @@ class ManualCostView(discord.ui.View):
 class ElementSelect(discord.ui.Select["ManualCostView"]):
     def __init__(self, view: ManualCostView) -> None:
         present = {c.element for c in view.bot.gamedata.characters}
-        options = [discord.SelectOption(label="All elements", value=ALL_ELEMENTS, emoji="🌐", default=view.element is None)]
+        options = [discord.SelectOption(label="All elements", value=ALL_ELEMENTS, default=view.element is None)]
         options += [
-            discord.SelectOption(label=label, value=value, emoji=emoji, default=view.element == value)
-            for value, (label, emoji) in ELEMENTS.items()
+            discord.SelectOption(
+                label=label,
+                value=value,
+                emoji=view.bot.icons.get(element_emoji_name(value)) or fallback,
+                default=view.element == value,
+            )
+            for value, (label, fallback) in ELEMENTS.items()
             if value in present
         ]
         super().__init__(placeholder="Filter by element", options=options, row=0)

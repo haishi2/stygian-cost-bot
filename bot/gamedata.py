@@ -18,16 +18,16 @@ log = logging.getLogger(__name__)
 TRAVELER_IDS = frozenset({10000005, 10000007})
 DETAIL_CONCURRENCY = 10
 
-ELEMENTS: dict[str, tuple[str, str]] = {
-    # ambr element value -> (display name, emoji)
-    "Fire": ("Pyro", "🔥"),
-    "Water": ("Hydro", "💧"),
-    "Wind": ("Anemo", "🍃"),
-    "Electric": ("Electro", "⚡"),
-    "Grass": ("Dendro", "🌿"),
-    "Ice": ("Cryo", "❄️"),
-    "Rock": ("Geo", "🪨"),
-    "None": ("Other", "✨"),
+ELEMENTS: dict[str, tuple[str, str | None]] = {
+    # ambr element value -> (display name, fallback emoji until the icon emojis are uploaded)
+    "Fire": ("Pyro", None),
+    "Water": ("Hydro", None),
+    "Wind": ("Anemo", None),
+    "Electric": ("Electro", None),
+    "Grass": ("Dendro", None),
+    "Ice": ("Cryo", None),
+    "Rock": ("Geo", None),
+    "None": ("Other", None),
 }
 
 WEAPON_TYPES: dict[str, str] = {

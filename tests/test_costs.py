@@ -13,7 +13,13 @@ from bot.costs import (
     WeaponTier,
     calculate,
 )
-from bot.emojis import EmojiRegistry, character_emoji_name, constellation_emoji_name, weapon_emoji_name
+from bot.emojis import (
+    EmojiRegistry,
+    character_emoji_name,
+    constellation_emoji_name,
+    element_emoji_name,
+    weapon_emoji_name,
+)
 from bot.gamedata import CharacterInfo, ConstellationInfo, GameData, WeaponInfo
 from bot.storage import EditorStore, ExceptionStore
 
@@ -164,6 +170,7 @@ class ResolveTests(unittest.TestCase):
 
 class EmojiNameTests(unittest.TestCase):
     def test_names_are_standard_and_valid(self):
+        self.assertEqual(element_emoji_name("Fire"), "el_fire")
         self.assertEqual(character_emoji_name("10000046"), "c_10000046")
         self.assertEqual(weapon_emoji_name(13501), "w_13501")
         self.assertEqual(constellation_emoji_name("10000046", 1), "con_10000046_1")
@@ -177,10 +184,14 @@ class EmojiNameTests(unittest.TestCase):
             CharacterInfo("10000046", "Hu Tao", 5, "Fire", "WEAPON_POLE", "https://x/hutao.png", cons),
             CharacterInfo("10000005-anemo", "Traveler", 5, "Wind", "WEAPON_SWORD_ONE_HAND", "", cons),
             CharacterInfo("10000007-anemo", "Traveler", 5, "Wind", "WEAPON_SWORD_ONE_HAND", "", cons),
+            CharacterInfo("10000117", "Manekin", 5, "None", "WEAPON_SWORD_ONE_HAND", ""),
         ]
         data = GameData(chars, [WeaponInfo(13501, "Staff of Homa", 5, "WEAPON_POLE", "")])
         wanted = EmojiRegistry().wanted(data)
-        self.assertEqual(len(wanted), 3 + 1 + 12)
+        # 2 elements (no icon for "None") + 4 characters + 1 weapon + 12 constellations
+        self.assertEqual(len(wanted), 2 + 4 + 1 + 12)
+        self.assertEqual(wanted["el_fire"], "https://gi.yatta.moe/assets/UI/UI_Buff_Element_Fire.png")
+        self.assertNotIn("el_none", wanted)
         self.assertIn("con_10000046_6", wanted)
         self.assertNotIn("con_10000007_anemo_1", wanted)
 
