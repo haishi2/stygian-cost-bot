@@ -46,6 +46,8 @@ def load_settings() -> Settings:
         raise RuntimeError("DISCORD_TOKEN is not set (see .env.example)")
 
     dev_guild = os.getenv("DEV_GUILD_ID", "").strip()
+    # Files the bot writes at runtime; defaults to data/ next to rules.json.
+    state_dir = Path(os.getenv("STATE_DIR", "").strip() or DATA_DIR)
     return Settings(
         discord_token=token,
         redis_url=os.getenv("REDIS_URL", "redis://localhost:6379/0").strip() or None,
@@ -54,4 +56,6 @@ def load_settings() -> Settings:
         sync_emojis=_bool(os.getenv("SYNC_EMOJIS"), True),
         include_beta=_bool(os.getenv("INCLUDE_BETA"), False),
         enka_user_agent=os.getenv("ENKA_USER_AGENT", "StygianCostCalc/1.0").strip(),
+        exceptions_path=state_dir / "exceptions.json",
+        editors_path=state_dir / "editors.json",
     )

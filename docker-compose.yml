@@ -1,0 +1,34 @@
+services:
+  bot:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      # These override .env so the container always talks to the redis service below.
+      REDIS_URL: redis://redis:6379/0
+      STATE_DIR: /app/state
+    volumes:
+      # rules.json (and the first-start seeds) from the repo: `git pull` + /exception reload, no rebuild.
+      - ./data:/app/data:ro
+      # exceptions.json and editors.json, written by the bot. Back this folder up.
+      - ./state:/app/state
+    depends_on:
+      redis:
+        condition: service_healthy
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    # Cache only: nothing needs to survive a Redis restart, so persistence is off.
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    # No `ports:` on purpose; Redis is reachable only by the bot, never from the internet.
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10

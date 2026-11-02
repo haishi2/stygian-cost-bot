@@ -11,6 +11,7 @@ import datetime
 import json
 import os
 import secrets
+import shutil
 import tempfile
 from pathlib import Path
 from typing import Any, Literal
@@ -36,6 +37,13 @@ def _write_json(path: Path, data: dict[str, Any]) -> None:
     except BaseException:
         Path(tmp).unlink(missing_ok=True)
         raise
+
+
+def seed_file(path: Path, seed: Path) -> None:
+    """Copy `seed` to `path` if `path` doesn't exist yet (first start with a separate state dir)."""
+    if not path.exists() and seed.exists() and path.resolve() != seed.resolve():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(seed, path)
 
 
 def load_rules(path: Path) -> CostRules:

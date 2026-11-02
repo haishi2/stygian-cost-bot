@@ -19,6 +19,31 @@ On start-up the bot diffs the icons the game data needs (characters `c_<id>`, we
 constellations `con_<id>_<n>`) against its application emojis and uploads only the new ones,
 in the background. The first run uploads ~1,170; later runs only add new characters/weapons.
 
+## Deploying (Docker Compose)
+
+On a Linux server with Docker installed:
+
+```bash
+git clone <your repo> stygian-cost-calc && cd stygian-cost-calc
+cp .env.example .env   # set DISCORD_TOKEN and OWNER_IDS; REDIS_URL is set by compose
+docker compose up -d --build
+docker compose logs -f bot   # look for "Connected to Redis" and "Logged in as ..."
+```
+
+This runs two containers: the bot, and a private Redis cache that isn't reachable from the internet.
+Both restart automatically after crashes and reboots.
+
+| Folder | Contents | Notes |
+| --- | --- | --- |
+| `data/` | `rules.json`, plus the starting `exceptions.json` / `editors.json` | Tracked in git, mounted read-only |
+| `state/` | `exceptions.json`, `editors.json` written by the bot | Created on first start from the `data/` copies. Not in git, so **back this up** |
+
+- **Code changes:** `git pull && docker compose up -d --build`.
+- **`rules.json` changes:** `git pull`, then `/exception reload` in Discord. No rebuild needed.
+- **Editing exceptions by hand on the server:** edit `state/exceptions.json`, then `/exception reload`.
+  The copy in `data/` is only used on the first start.
+- Run only one copy of the bot per token.
+
 ## Commands
 
 | Command | Who | What it does |

@@ -6,12 +6,12 @@ import discord
 from discord import app_commands
 from discord.ext import commands
 
-from .config import Settings
+from .config import DATA_DIR, Settings
 from .costs import BuildInput, CharacterCost, CostRules, calculate_team
 from .emojis import EmojiRegistry
 from .enka_service import EnkaService
 from .gamedata import GameData
-from .storage import EditorStore, ExceptionStore, load_rules
+from .storage import EditorStore, ExceptionStore, load_rules, seed_file
 
 log = logging.getLogger(__name__)
 
@@ -32,6 +32,8 @@ class CostBot(commands.Bot):
         )
         self.settings = settings
         self.rules: CostRules = load_rules(settings.rules_path)
+        seed_file(settings.exceptions_path, DATA_DIR / "exceptions.json")
+        seed_file(settings.editors_path, DATA_DIR / "editors.json")
         self.exceptions = ExceptionStore(settings.exceptions_path)
         self.editors = EditorStore(settings.editors_path)
         self.icons = EmojiRegistry()
