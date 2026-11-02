@@ -1,0 +1,15 @@
+{
+  "global": [
+    {
+      "id": "ayato-c3",
+      "type": "constellation",
+      "character": "Tartaglia",
+      "constellation": 3,
+      "cost": 0,
+      "note": "bricked",
+      "added_by": null,
+      "added_at": null
+    }
+  ],
+  "guilds": {}
+}

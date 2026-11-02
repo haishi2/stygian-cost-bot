@@ -1,0 +1,7 @@
+discord.py>=2.5
+ambr-py>=1.9
+enka[redis]>=2.6
+redis>=5.0
+orjson>=3.9
+python-dotenv>=1.0
+loguru>=0.7
