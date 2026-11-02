@@ -72,10 +72,12 @@ class EnkaService:
         )
         self._redis = redis.from_url(redis_url) if redis_url else None
         self._redis_ok = False
+        self._started = False
         self._locks: dict[str, asyncio.Lock] = {}
 
     async def start(self) -> None:
         await self._client.start()
+        self._started = True
         try:
             # Pull the latest name/icon text maps once per start-up so new characters resolve.
             await self._client.update_assets()
@@ -91,7 +93,9 @@ class EnkaService:
                 log.warning("Redis is unreachable (%s); Enka responses will not be cached", e)
 
     async def close(self) -> None:
-        await self._client.close()
+        # The bot can shut down before start() ran (e.g. a bad token fails at login).
+        if self._started:
+            await self._client.close()
         if self._redis is not None:
             await self._redis.aclose()
 

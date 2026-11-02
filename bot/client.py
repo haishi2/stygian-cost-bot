@@ -62,8 +62,10 @@ class CostBot(commands.Bot):
             self.icons.ready.set()
 
     async def close(self) -> None:
-        await self.enka.close()
-        await super().close()
+        try:
+            await self.enka.close()
+        finally:
+            await super().close()
 
     async def on_ready(self) -> None:
         log.info("Logged in as %s (%s)", self.user, getattr(self.user, "id", "?"))
