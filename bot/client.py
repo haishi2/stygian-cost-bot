@@ -3,7 +3,7 @@ from __future__ import annotations
 import logging
 
 import discord
-from discord import app_commands
+from discord import app_commands, Status, BaseActivity, activity
 from discord.ext import commands
 
 from .config import DATA_DIR, Settings
@@ -29,6 +29,8 @@ class CostBot(commands.Bot):
             intents=intents,
             owner_ids=set(settings.owner_ids) or None,
             allowed_mentions=discord.AllowedMentions.none(),
+            status=Status.online,
+            activity= activity.CustomActivity("🐳")
         )
         self.settings = settings
         self.rules: CostRules = load_rules(settings.rules_path)
