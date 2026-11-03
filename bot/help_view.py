@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import logging
 from typing import TYPE_CHECKING
 
 import discord
@@ -10,6 +11,8 @@ from .embeds import COLOR
 if TYPE_CHECKING:
     from .cogs.help import HelpCog
 
+log = logging.getLogger(__name__)
+
 
 class HelpView(discord.ui.View):
     def __init__(self, cog: HelpCog, visible: dict, *, owner_id: int) -> None:
@@ -19,6 +22,7 @@ class HelpView(discord.ui.View):
         self.owner_id = owner_id
         self.message: discord.InteractionMessage | None = None
         self.add_item(CategorySelect(self))
+        self._last_interaction: discord.Interaction | None = None
 
     async def interaction_check(self, interaction: discord.Interaction) -> bool:
         if interaction.user.id == self.owner_id:
@@ -29,11 +33,13 @@ class HelpView(discord.ui.View):
     async def on_timeout(self) -> None:
         for item in self.children:
             item.disabled = True
-        if self.message is not None:
-            try:
+        try:
+            if self._last_interaction is not None:
+                await self._last_interaction.edit_original_response(view=self)
+            elif self.message is not None:
                 await self.message.edit(view=self)
-            except discord.HTTPException:
-                pass
+        except discord.HTTPException:
+            log.exception("Could not mark timed-out help view as closed.", exc_info=True)
 
 
 class CategorySelect(discord.ui.Select["HelpView"]):
@@ -59,6 +65,7 @@ class CategorySelect(discord.ui.Select["HelpView"]):
         await interaction.response.edit_message(
             embed=category_embed(name, top, cmds, view.cog.bot.command_mentions), view=view
         )
+        view._last_interaction = interaction
 
 
 def overview_embed(visible: dict[str, tuple[Command | Group, list[Command]]]) -> discord.Embed:
