@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import discord
 
-from .costs import CharacterCost, ComponentCost, fmt
+from .cost.costs import CharacterCost, ComponentCost, fmt
 from .emojis import EmojiRegistry, character_emoji_name, constellation_emoji_name, weapon_emoji_name
 
 COLOR = discord.Color.from_rgb(118, 92, 196)

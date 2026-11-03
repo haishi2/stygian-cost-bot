@@ -5,7 +5,7 @@ import discord
 from loguru import logger
 
 from .client import CostBot
-from .config import load_settings
+from .env.config import load_settings
 
 
 def main() -> None:

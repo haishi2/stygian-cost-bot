@@ -15,13 +15,13 @@ from typing import TYPE_CHECKING
 
 import discord
 
-from .costs import BuildInput, ExceptionSet, WeaponTier, calculate, constellation_costs, fmt, norm, weapon_cost
-from .embeds import breakdown_embed
-from .emojis import element_emoji_name
-from .gamedata import ELEMENTS, TRAVELER_IDS, WEAPON_TYPES, CharacterInfo, WeaponInfo
+from ..cost.costs import BuildInput, ExceptionSet, WeaponTier, calculate, constellation_costs, fmt, norm, weapon_cost
+from ..embeds import breakdown_embed
+from ..emojis import element_emoji_name
+from ..objects.gamedata import ELEMENTS, TRAVELER_IDS, WEAPON_TYPES, CharacterInfo, WeaponInfo
 
 if TYPE_CHECKING:
-    from .client import CostBot
+    from ..client import CostBot
 
 log = logging.getLogger(__name__)
 

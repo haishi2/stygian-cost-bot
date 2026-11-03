@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from bot.costs import (
+from bot.cost.costs import (
     BuildInput,
     CharacterTier,
     CostException,
@@ -20,8 +20,8 @@ from bot.emojis import (
     element_emoji_name,
     weapon_emoji_name,
 )
-from bot.gamedata import CharacterInfo, ConstellationInfo, GameData, WeaponInfo
-from bot.storage import EditorStore, ExceptionStore
+from bot.objects.gamedata import CharacterInfo, ConstellationInfo, GameData, WeaponInfo
+from bot.services.storage import EditorStore, ExceptionStore
 
 ROOT = Path(__file__).resolve().parent.parent
 RULES = CostRules.from_dict(json.loads((ROOT / "data" / "rules.json").read_text()))

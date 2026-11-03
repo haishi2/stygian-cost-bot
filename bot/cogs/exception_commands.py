@@ -10,9 +10,9 @@ from typing import TYPE_CHECKING, Literal
 import discord
 from discord import app_commands
 
-from ..costs import CostException, fmt, norm
+from ..cost.costs import CostException, fmt, norm
 from ..embeds import COLOR, error_embed
-from ..gamedata import GameData
+from ..objects.gamedata import GameData
 
 if TYPE_CHECKING:
     from ..client import CostBot

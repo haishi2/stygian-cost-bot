@@ -4,14 +4,13 @@ from typing import TYPE_CHECKING
 
 import discord
 from discord import app_commands
-from discord.app_commands import Group
 from discord.ext import commands
 from ..util.perms import is_admin
 
-from ..help_view import HelpView, overview_embed
+from ..views.help_view import HelpView, overview_embed
 
 if TYPE_CHECKING:
-    from ..client import CostBot
+    pass
 
 HIDDEN_CATEGORIES = {"dev", "help"}
 

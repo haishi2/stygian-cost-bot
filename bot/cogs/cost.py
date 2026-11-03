@@ -6,11 +6,11 @@ import discord
 from discord import app_commands
 from discord.ext import commands
 
-from ..costs import BuildInput, norm
+from ..cost.costs import BuildInput, norm
 from ..embeds import breakdown_embed, error_embed
-from ..enka_service import ShowcaseError
-from ..gamedata import GameData
-from ..manual_view import ManualCostView
+from ..services.enka_service import ShowcaseError
+from ..objects.gamedata import GameData
+from ..views.manual_view import ManualCostView
 
 if TYPE_CHECKING:
     import enka

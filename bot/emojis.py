@@ -23,7 +23,7 @@ import aiohttp
 import discord
 
 if TYPE_CHECKING:
-    from .gamedata import GameData
+    from .objects.gamedata import GameData
 
 log = logging.getLogger(__name__)
 

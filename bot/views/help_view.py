@@ -6,10 +6,10 @@ from typing import TYPE_CHECKING
 import discord
 from discord.app_commands import Command, Group
 
-from .embeds import COLOR
+from ..embeds import COLOR
 
 if TYPE_CHECKING:
-    from .cogs.help import HelpCog
+    from ..cogs.help import HelpCog
 
 log = logging.getLogger(__name__)
 

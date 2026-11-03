@@ -9,8 +9,8 @@ from dataclasses import dataclass
 
 import ambr
 
-from .costs import norm
-from .emojis import character_emoji_name, constellation_emoji_name, weapon_emoji_name
+from ..cost.costs import norm
+from ..emojis import character_emoji_name, constellation_emoji_name, weapon_emoji_name
 
 log = logging.getLogger(__name__)
 
