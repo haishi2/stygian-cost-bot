@@ -93,11 +93,15 @@ class EnkaService:
                 log.warning("Redis is unreachable (%s); Enka responses will not be cached", e)
 
     async def close(self) -> None:
-        # The bot can shut down before start() ran (e.g. a bad token fails at login).
+        # Safe to call before start() (e.g. a bad token fails at login) and more than once
+        # (a stop signal closes the bot, then leaving `async with bot` closes it again).
         if self._started:
+            self._started = False
             await self._client.close()
         if self._redis is not None:
-            await self._redis.aclose()
+            self._redis_ok = False
+            client, self._redis = self._redis, None
+            await client.aclose()
 
     async def fetch_showcase(self, uid: str) -> tuple[enka.gi.ShowcaseResponse, bool]:
         """Fetch a profile. Returns (showcase, served_from_cache).
