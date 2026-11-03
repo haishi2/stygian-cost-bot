@@ -27,13 +27,13 @@ async def _require_admin(interaction: discord.Interaction) -> bool:
         return True
     if isinstance(interaction.user, discord.Member) and interaction.user.guild_permissions.manage_guild:
         return True
-    raise app_commands.CheckFailure("Only server admins (Manage Server) can manage editors.")
+    raise app_commands.CheckFailure("Only server admins (Manage Server permissions) can manage editors.")
 
 
 class AdminCog(commands.Cog):
     editors = app_commands.Group(
         name="editors",
-        description="Choose who can manage cost exceptions in this server",
+        description="Manage users who can update cost exceptions in this server",
         guild_only=True,
         default_permissions=discord.Permissions(manage_guild=True),
     )
@@ -41,7 +41,7 @@ class AdminCog(commands.Cog):
     def __init__(self, bot: CostBot) -> None:
         self.bot = bot
 
-    @editors.command(name="add", description="Allow a user to manage cost exceptions in this server")
+    @editors.command(name="add", description="Add a user that can manage cost exceptions in this server")
     @app_commands.check(_require_admin)
     async def editors_add(self, interaction: discord.Interaction, user: discord.Member) -> None:
         assert interaction.guild_id is not None
@@ -49,7 +49,7 @@ class AdminCog(commands.Cog):
         message = f"{user.mention} can now manage cost exceptions." if added else f"{user.mention} is already an editor."
         await interaction.response.send_message(message, ephemeral=True)
 
-    @editors.command(name="remove", description="Stop a user from managing cost exceptions")
+    @editors.command(name="remove", description="Remove a user from users that can manage cost exceptions in this server")
     @app_commands.check(_require_admin)
     async def editors_remove(self, interaction: discord.Interaction, user: discord.Member) -> None:
         assert interaction.guild_id is not None

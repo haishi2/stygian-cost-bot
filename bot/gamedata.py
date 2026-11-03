@@ -182,10 +182,11 @@ class GameData:
         if aliases and key in aliases:
             return self._char_by_name.get(norm(aliases[key]))
 
+        #match up to one for all of these, if there is more than one then match is ambiguous
         prefix = [c for k, c in self._char_by_name.items() if k.startswith(key)]
         if len(prefix) == 1:
             return prefix[0]
-        # Allow matching on any word, e.g. "kazuha" -> "Kaedehara Kazuha".
+
         words = [c for c in self._char_by_name.values() if any(norm(w) == key for w in c.name.split())]
         if len(words) == 1:
             return words[0]

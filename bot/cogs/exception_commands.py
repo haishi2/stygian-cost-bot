@@ -56,7 +56,7 @@ class ExceptionCommands(app_commands.Group):
         if await self.bot.can_edit_exceptions(interaction):
             return True
         raise app_commands.CheckFailure(
-            "Only server admins and editors they've added (`/editors add`) can change cost exceptions."
+            "You do not have permissions to add exceptions. Only server admins and editors can change cost exceptions."
         )
 
     # ----- helpers ---------------------------------------------------------------------------
@@ -81,7 +81,7 @@ class ExceptionCommands(app_commands.Group):
         if replaced is not None:
             description += f"\nReplaced `{replaced.id}` (was {fmt(replaced.cost)})."
         embed = discord.Embed(title="Exception saved", description=description, color=COLOR)
-        await interaction.response.send_message(embed=embed)
+        await interaction.response.send_message(embed=embed, ephemeral=True)
 
     async def character_autocomplete(
         self, interaction: discord.Interaction, current: str
@@ -102,7 +102,7 @@ class ExceptionCommands(app_commands.Group):
         character="Character name",
         constellation="Which constellation (1-6)",
         cost="Cost of that constellation instead of the default",
-        note="Why (shown in breakdowns)",
+        note="Reason (shown in breakdowns)",
     )
     @app_commands.autocomplete(character=character_autocomplete)
     async def add_constellation(
@@ -123,7 +123,7 @@ class ExceptionCommands(app_commands.Group):
         )
 
     @app_commands.command(name="base", description="Override a character's base cost")
-    @app_commands.describe(character="Character name", cost="Base cost instead of the default", note="Why (shown in breakdowns)")
+    @app_commands.describe(character="Character name", cost="Base cost instead of the default", note="Reason (shown in breakdowns)")
     @app_commands.autocomplete(character=character_autocomplete)
     async def add_base(
         self, interaction: discord.Interaction, character: str, cost: Cost, note: str | None = None
@@ -139,7 +139,7 @@ class ExceptionCommands(app_commands.Group):
         weapon="Weapon name",
         cost="Weapon cost instead of the default",
         character="Only when held by this character (leave empty for everyone)",
-        note="Why (shown in breakdowns)",
+        note="Reason (shown in breakdowns)",
     )
     @app_commands.autocomplete(weapon=weapon_autocomplete, character=character_autocomplete)
     async def add_weapon(
@@ -165,7 +165,7 @@ class ExceptionCommands(app_commands.Group):
         )
 
     @app_commands.command(name="remove", description="Remove a cost exception by id")
-    @app_commands.describe(exception_id="The exception id shown in the list command")
+    @app_commands.describe(exception_id="The exception id, found in /exception list")
     @app_commands.rename(exception_id="id")
     async def remove(self, interaction: discord.Interaction, exception_id: str) -> None:
         exception_id = exception_id.strip().strip("`")
@@ -176,7 +176,7 @@ class ExceptionCommands(app_commands.Group):
             return
 
         if self.scope == "guild" and any(e.id == exception_id for e in self.bot.exceptions.scoped("global", None)):
-            message = "That's a global exception; only the bot developer can remove it."
+            message = "You do not have permission to remove this exception."
         else:
             message = f"No exception with id `{exception_id}` in {self._where}."
         await interaction.response.send_message(embed=error_embed(message), ephemeral=True)
@@ -206,7 +206,7 @@ class ExceptionCommands(app_commands.Group):
             name = self._character(character) or character
             exceptions = [e for e in exceptions if norm(e.character or "") == norm(name)]
         if not exceptions:
-            await interaction.response.send_message("No matching cost exceptions.", ephemeral=True)
+            await interaction.response.send_message("No cost exceptions found.")
             return
 
         lines = [exception_line(e) for e in exceptions]
@@ -219,4 +219,4 @@ class ExceptionCommands(app_commands.Group):
         title = "Cost exceptions" if self.scope == "guild" else "Global cost exceptions"
         embed = discord.Embed(title=title, description=description, color=COLOR)
         embed.set_footer(text="Server exceptions override global ones for the same target.")
-        await interaction.response.send_message(embed=embed, ephemeral=True)
+        await interaction.response.send_message(embed=embed)

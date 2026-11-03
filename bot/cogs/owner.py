@@ -30,7 +30,7 @@ class DevCommands(app_commands.Group):
             name="dev",
             description="Bot developer tools",
             guild_only=True,
-            # Hidden from non-admins in the owner server too; the owner check below is the real gate.
+            # Hide from non-admins to keep visbility low, real check occurs in interaction check
             default_permissions=discord.Permissions(administrator=True),
         )
         self.bot = bot

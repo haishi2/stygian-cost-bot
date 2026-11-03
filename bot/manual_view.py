@@ -115,7 +115,7 @@ class ManualCostView(discord.ui.View):
         results = [calculate(b, self.bot.rules, exceptions) for b in self.team]
 
         if self.character is None:
-            intro = "Pick an element (optional), a character, a constellation and a weapon, then press **Add**."
+            intro = "Pick a character, a constellation and a weapon, then press **Add**. Filter characters by element using the element input."
         elif self.weapon is None:
             intro = (
                 f"**Selected:** {self.bot.icons.mention(self.character.emoji_name)}{self.character.display_name}"
@@ -278,7 +278,12 @@ class CharacterSelect(discord.ui.Select["ManualCostView"]):
     def __init__(self, view: ManualCostView) -> None:
         rules = view.bot.rules
         options = []
+        current_chars_in_team = [char.character for char in view.team]
+
         for c in view.characters():
+            if c.name in current_chars_in_team:
+                continue
+
             tier = rules.character_tier(c.name, c.rarity)
             element = ELEMENTS.get(c.element, (c.element,))[0]
             options.append(

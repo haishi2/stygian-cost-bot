@@ -29,16 +29,16 @@ class CostCog(commands.Cog):
     def __init__(self, bot: CostBot) -> None:
         self.bot = bot
 
-    @cost.command(name="manual", description="Build a team by picking characters, constellations and weapons")
+    @cost.command(name="manual", description="Calculate cost for a list of characters")
     async def manual(self, interaction: discord.Interaction) -> None:
         view = ManualCostView(self.bot, owner_id=interaction.user.id, guild_id=interaction.guild_id)
         await interaction.response.send_message(embed=view.embed(), view=view, ephemeral=True)
         view.message = await interaction.original_response()
 
-    @cost.command(name="uid", description="Calculate costs from a player's Enka.Network showcase")
+    @cost.command(name="uid", description="Calculate costs from a player's in game showcase")
     @app_commands.describe(
-        uid="Genshin Impact UID (9-10 digits)",
-        characters="Comma-separated character names. Leave empty for the whole showcase.",
+        uid="Genshin Impact UID",
+        characters="Comma-separated character names. Leave empty to display entire showcase.",
     )
     async def uid(self, interaction: discord.Interaction, uid: str, characters: str | None = None) -> None:
         requested, unknown = self._parse_requested(characters)
@@ -60,7 +60,7 @@ class CostCog(commands.Cog):
             return
 
         player = showcase.player
-        nickname = player.nickname or "This player"
+        nickname = player.nickname or "Traveller"
         if not showcase.characters:
             if player.showcase_characters:
                 message = f"{nickname} has characters in their showcase, but **Show Character Details** is turned off in-game."
