@@ -3,7 +3,7 @@ from __future__ import annotations
 import logging
 
 import discord
-from discord import app_commands, Status, BaseActivity, activity
+from discord import app_commands
 from discord.ext import commands
 
 from .config import DATA_DIR, Settings
@@ -16,6 +16,8 @@ from .storage import EditorStore, ExceptionStore, load_rules, seed_file
 log = logging.getLogger(__name__)
 
 EXTENSIONS = ("bot.cogs.cost", "bot.cogs.admin")
+STATUS = discord.Status.online
+ACTIVITY = discord.CustomActivity(name="🐳")
 
 
 class CostBot(commands.Bot):
@@ -29,8 +31,6 @@ class CostBot(commands.Bot):
             intents=intents,
             owner_ids=set(settings.owner_ids) or None,
             allowed_mentions=discord.AllowedMentions.none(),
-            status=Status.online,
-            activity= activity.CustomActivity("🐳")
         )
         self.settings = settings
         self.rules: CostRules = load_rules(settings.rules_path)
@@ -71,6 +71,8 @@ class CostBot(commands.Bot):
 
     async def on_ready(self) -> None:
         log.info("Logged in as %s (%s)", self.user, getattr(self.user, "id", "?"))
+
+        await self.change_presence(status=STATUS, activity=ACTIVITY)
 
     def reload_files(self) -> None:
         rules = load_rules(self.settings.rules_path)
