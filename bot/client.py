@@ -15,7 +15,7 @@ from .storage import EditorStore, ExceptionStore, load_rules, seed_file
 
 log = logging.getLogger(__name__)
 
-EXTENSIONS = ("bot.cogs.cost", "bot.cogs.admin", "bot.cogs.owner")
+EXTENSIONS = ("bot.cogs.cost", "bot.cogs.admin", "bot.cogs.owner", "bot.cogs.help")
 STATUS = discord.Status.online
 ACTIVITY = discord.CustomActivity(name="🐳")
 
@@ -40,6 +40,18 @@ class CostBot(commands.Bot):
         self.editors = EditorStore(settings.editors_path)
         self.icons = EmojiRegistry()
         self.enka = EnkaService(user_agent=settings.enka_user_agent, redis_url=settings.redis_url)
+        self.command_mentions: dict[str, str] = {}
+
+    def _remember_mentions(self, synced: list[app_commands.AppCommand]) -> None:
+        def traverse(options):
+            for opt in options:
+                if isinstance(opt, app_commands.AppCommandGroup):
+                    self.command_mentions[opt.qualified_name] = opt.mention
+                    traverse(opt.options)
+        for cmd in synced:
+            self.command_mentions[cmd.name] = cmd.mention
+            traverse(cmd.options)
+
 
     async def setup_hook(self) -> None:
         # The one Ambr call per start-up; everything else reads from memory.
@@ -64,10 +76,12 @@ class CostBot(commands.Bot):
             self.tree.copy_global_to(guild=discord.Object(id=dev_guild))
         else:
             synced = await self.tree.sync()
+            self._remember_mentions(synced)
             log.info("Synced %d global commands", len(synced))
         # The dev server gets the copied commands; the owner server gets /dev (see cogs/owner.py).
         for guild_id in sorted({g for g in (dev_guild, owner_guild) if g}):
             synced = await self.tree.sync(guild=discord.Object(id=guild_id))
+            self._remember_mentions(synced)
             log.info("Synced %d commands to server %s", len(synced), guild_id)
 
     async def close(self) -> None:

@@ -138,7 +138,7 @@ class ExceptionCommands(app_commands.Group):
     @app_commands.describe(
         weapon="Weapon name",
         cost="Weapon cost instead of the default",
-        character="Only when held by this character (leave empty for everyone)",
+        character="Character to limit the exception to. Leave blank to limit for all characters.",
         note="Reason (shown in breakdowns)",
     )
     @app_commands.autocomplete(weapon=weapon_autocomplete, character=character_autocomplete)

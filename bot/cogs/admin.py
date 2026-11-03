@@ -12,6 +12,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 import discord
+from ..util.perms import is_admin
+
 from discord import app_commands
 from discord.ext import commands
 
@@ -22,12 +24,10 @@ if TYPE_CHECKING:
 
 
 async def _require_admin(interaction: discord.Interaction) -> bool:
-    bot: CostBot = interaction.client  # type: ignore[assignment]
-    if await bot.is_owner(interaction.user):
+    if await (is_admin(interaction)):
         return True
-    if isinstance(interaction.user, discord.Member) and interaction.user.guild_permissions.manage_guild:
-        return True
-    raise app_commands.CheckFailure("Only server admins (Manage Server permissions) can manage editors.")
+    else:
+        raise app_commands.CheckFailure("Only server admins (Manage Server permissions) can manage editors.")
 
 
 class AdminCog(commands.Cog):
@@ -54,7 +54,7 @@ class AdminCog(commands.Cog):
     async def editors_remove(self, interaction: discord.Interaction, user: discord.Member) -> None:
         assert interaction.guild_id is not None
         removed = await self.bot.editors.remove(interaction.guild_id, user.id)
-        message = f"{user.mention} is no longer an editor." if removed else f"{user.mention} wasn't an editor."
+        message = f"{user.mention} is no longer an editor." if removed else f"{user.mention} is not an editor."
         await interaction.response.send_message(message, ephemeral=True)
 
     @editors.command(name="list", description="Show who can manage cost exceptions in this server")
