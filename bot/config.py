@@ -30,6 +30,7 @@ class Settings:
     redis_url: str | None
     owner_ids: frozenset[int] = field(default_factory=frozenset)
     dev_guild_id: int | None = None
+    owner_guild_id: int | None = None
     sync_emojis: bool = True
     include_beta: bool = False
     enka_user_agent: str = "StygianCostCalc/1.0"
@@ -46,6 +47,7 @@ def load_settings() -> Settings:
         raise RuntimeError("DISCORD_TOKEN is not set (see .env.example)")
 
     dev_guild = os.getenv("DEV_GUILD_ID", "").strip()
+    owner_guild = os.getenv("OWNER_GUILD_ID", "").strip()
     # Files the bot writes at runtime; defaults to data/ next to rules.json.
     state_dir = Path(os.getenv("STATE_DIR", "").strip() or DATA_DIR)
     return Settings(
@@ -53,6 +55,7 @@ def load_settings() -> Settings:
         redis_url=os.getenv("REDIS_URL", "redis://localhost:6379/0").strip() or None,
         owner_ids=_int_set(os.getenv("OWNER_IDS")),
         dev_guild_id=int(dev_guild) if dev_guild else None,
+        owner_guild_id=int(owner_guild) if owner_guild else None,
         sync_emojis=_bool(os.getenv("SYNC_EMOJIS"), True),
         include_beta=_bool(os.getenv("INCLUDE_BETA"), False),
         enka_user_agent=os.getenv("ENKA_USER_AGENT", "StygianCostCalc/1.0").strip(),

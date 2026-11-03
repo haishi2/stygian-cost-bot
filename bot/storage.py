@@ -125,22 +125,22 @@ class ExceptionStore:
             self._save()
         return new, replaced
 
-    async def remove(self, exception_id: str, *, guild_id: int | None, allow_global: bool) -> CostException | None:
-        """Remove by id from this guild (and from global if allowed). Returns the removed entry."""
+    async def remove(
+        self, exception_id: str, *, scope: Literal["global", "guild"], guild_id: int | None
+    ) -> CostException | None:
+        """Remove by id from one scope (global, or this guild's). Returns the removed entry."""
         async with self._lock:
-            buckets = [self._guilds.get(guild_id or 0, [])]
-            if allow_global:
-                buckets.append(self._global)
-            for bucket in buckets:
-                for exc in bucket:
-                    if exc.id == exception_id:
-                        bucket.remove(exc)
-                        self._save()
-                        return exc
+            bucket = self._global if scope == "global" else self._guilds.get(guild_id or 0, [])
+            for exc in bucket:
+                if exc.id == exception_id:
+                    bucket.remove(exc)
+                    self._save()
+                    return exc
         return None
 
-    def find(self, exception_id: str, guild_id: int | None) -> CostException | None:
-        return next((e for e in self.applicable(guild_id) if e.id == exception_id), None)
+    def scoped(self, scope: Literal["global", "guild"], guild_id: int | None) -> list[CostException]:
+        """Only the global exceptions, or only this guild's own."""
+        return list(self._global if scope == "global" else self._guilds.get(guild_id or 0, []))
 
     def _bucket(self, scope: str, guild_id: int | None) -> list[CostException]:
         if scope == "global":

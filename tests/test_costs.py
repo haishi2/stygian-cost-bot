@@ -122,9 +122,27 @@ class StorageTests(unittest.TestCase):
                 reloaded = ExceptionStore(path)
                 self.assertEqual(reloaded.applicable(1)[0].cost, 0.5)
 
-                self.assertIsNone(await store.remove(second.id, guild_id=2, allow_global=True))
-                self.assertIsNotNone(await store.remove(second.id, guild_id=1, allow_global=False))
+                self.assertIsNone(await store.remove(second.id, scope="guild", guild_id=2))
+                self.assertIsNone(await store.remove(second.id, scope="global", guild_id=None))
+                self.assertIsNotNone(await store.remove(second.id, scope="guild", guild_id=1))
                 self.assertEqual(ExceptionStore(path).applicable(1), [])
+
+            asyncio.run(run())
+
+    def test_scopes_are_kept_apart(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            store = ExceptionStore(Path(tmp) / "exceptions.json")
+
+            async def run():
+                glob, _ = await store.upsert(scope="global", guild_id=None, type="base", character="Furina", cost=2)
+                local, _ = await store.upsert(scope="guild", guild_id=1, type="base", character="Furina", cost=5)
+                self.assertEqual(store.scoped("global", None), [glob])
+                self.assertEqual(store.scoped("guild", 1), [local])
+                self.assertEqual(store.scoped("guild", 2), [])
+                self.assertEqual(store.applicable(1), [glob, local])
+                # A server can't remove a global exception through its own scope.
+                self.assertIsNone(await store.remove(glob.id, scope="guild", guild_id=1))
+                self.assertEqual(await store.remove(glob.id, scope="global", guild_id=1), glob)
 
             asyncio.run(run())
 

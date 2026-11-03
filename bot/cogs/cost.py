@@ -19,7 +19,7 @@ if TYPE_CHECKING:
 
 SHOWCASE_HINT = (
     "Characters must be in the in-game **Character Showcase** with **Show Character Details** on. "
-    "After changing it in-game, Enka can take a few minutes to update."
+    "After changing it in-game, the showcase can take a few minutes to update."
 )
 
 

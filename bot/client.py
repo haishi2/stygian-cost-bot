@@ -15,7 +15,7 @@ from .storage import EditorStore, ExceptionStore, load_rules, seed_file
 
 log = logging.getLogger(__name__)
 
-EXTENSIONS = ("bot.cogs.cost", "bot.cogs.admin")
+EXTENSIONS = ("bot.cogs.cost", "bot.cogs.admin", "bot.cogs.owner")
 STATUS = discord.Status.online
 ACTIVITY = discord.CustomActivity(name="🐳")
 
@@ -50,18 +50,25 @@ class CostBot(commands.Bot):
             await self.load_extension(ext)
         self.tree.on_error = self.on_app_command_error
 
-        if self.settings.dev_guild_id:
-            guild = discord.Object(id=self.settings.dev_guild_id)
-            self.tree.copy_global_to(guild=guild)
-            synced = await self.tree.sync(guild=guild)
-        else:
-            synced = await self.tree.sync()
-        log.info("Synced %d application commands", len(synced))
+        await self._sync_commands()
 
         if self.settings.sync_emojis:
             self.loop.create_task(self.icons.sync(self, self.gamedata))
         else:
             self.icons.ready.set()
+
+    async def _sync_commands(self) -> None:
+        dev_guild, owner_guild = self.settings.dev_guild_id, self.settings.owner_guild_id
+        if dev_guild:
+            # Testing: put every command in the dev server only, so changes show up instantly.
+            self.tree.copy_global_to(guild=discord.Object(id=dev_guild))
+        else:
+            synced = await self.tree.sync()
+            log.info("Synced %d global commands", len(synced))
+        # The dev server gets the copied commands; the owner server gets /dev (see cogs/owner.py).
+        for guild_id in sorted({g for g in (dev_guild, owner_guild) if g}):
+            synced = await self.tree.sync(guild=discord.Object(id=guild_id))
+            log.info("Synced %d commands to server %s", len(synced), guild_id)
 
     async def close(self) -> None:
         try:

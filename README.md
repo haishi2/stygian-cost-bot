@@ -39,8 +39,8 @@ Both restart automatically after crashes and reboots.
 | `state/` | `exceptions.json`, `editors.json` written by the bot | Created on first start from the `data/` copies. Not in git, so **back this up** |
 
 - **Code changes:** `git pull && docker compose up -d --build`.
-- **`rules.json` changes:** `git pull`, then `/exception reload` in Discord. No rebuild needed.
-- **Editing exceptions by hand on the server:** edit `state/exceptions.json`, then `/exception reload`.
+- **`rules.json` changes:** `git pull`, then `/dev reload` in Discord. No rebuild needed.
+- **Editing exceptions by hand on the server:** edit `state/exceptions.json`, then `/dev reload`.
   The copy in `data/` is only used on the first start.
 - Run only one copy of the bot per token.
 
@@ -50,20 +50,30 @@ Both restart automatically after crashes and reboots.
 | --- | --- | --- |
 | `/cost manual` | Everyone | Opens a private team builder: element filter, character, constellation and weapon dropdowns, plus **Add / Undo / Clear / Share** buttons. **Share** posts the result publicly. |
 | `/cost uid <uid> [characters]` | Everyone | Breaks down costs from a player's Enka showcase. `characters` is an optional comma-separated list (e.g. `ayato, kazuha`); leave it empty for the whole showcase. |
-| `/exception constellation <character> <constellation> <cost> [note] [scope]` | Editors | Overrides one constellation's cost (e.g. Ayato C3 → 0). |
-| `/exception base <character> <cost> [note] [scope]` | Editors | Overrides a character's base cost. |
-| `/exception weapon <weapon> <cost> [character] [note] [scope]` | Editors | Overrides a weapon's cost, for everyone or for one character only. |
-| `/exception remove <id>` | Editors | Removes an exception (the ID autocompletes). |
-| `/exception list [character]` | Everyone | Shows the exceptions that apply in this server. |
-| `/exception reload` | Developer | Re-reads the three JSON files after you edit them by hand. |
+| `/exception constellation <character> <constellation> <cost> [note]` | Editors | Overrides one constellation's cost in this server (e.g. Ayato C3 → 0). |
+| `/exception base <character> <cost> [note]` | Editors | Overrides a character's base cost in this server. |
+| `/exception weapon <weapon> <cost> [character] [note]` | Editors | Overrides a weapon's cost in this server, for everyone or for one character only. |
+| `/exception remove <id>` | Editors | Removes one of this server's exceptions (the ID autocompletes). |
+| `/exception list [character]` | Everyone | Shows the exceptions that apply in this server (global and server). |
 | `/editors add <user>` | Server admins | Lets a user edit this server's exceptions. |
 | `/editors remove <user>` | Server admins | Takes that permission away. |
 | `/editors list` | Server admins | Shows the current editors. |
 
+### Developer commands
+
+These are registered **only in the server set as `OWNER_GUILD_ID`**, so no other server sees them.
+They're also limited to the developer.
+
+| Command | What it does |
+| --- | --- |
+| `/dev exception constellation\|base\|weapon ...` | Same options as `/exception`, but the exception applies in **every** server. |
+| `/dev exception remove <id>` | Removes a global exception. |
+| `/dev exception list [character]` | Shows only the global exceptions. |
+| `/dev reload` | Re-reads the three JSON files after you edit them by hand. |
+
 **Who counts as what:**
 - **Editors:** the bot owner, members with **Manage Server**, and anyone added with `/editors add`.
 - **Developer:** the user IDs in `OWNER_IDS`, or the bot application's owner if that's left empty.
-- **`scope`:** defaults to `server`. Only the developer can set `global`.
 
 ## Data files (`data/`)
 
