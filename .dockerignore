@@ -7,3 +7,4 @@ state
 tests
 **/__pycache__
 *.pyc
+.enka_py

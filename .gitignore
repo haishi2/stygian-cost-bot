@@ -6,3 +6,5 @@ __pycache__/
 .pytest_cache/
 .idea/workspace.xml
 state/
+/context.md
+.enka_py/
