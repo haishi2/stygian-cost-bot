@@ -15,7 +15,7 @@ from typing import TYPE_CHECKING
 
 import discord
 
-from .costs import BuildInput, WeaponTier, calculate, constellation_costs, fmt, norm, weapon_cost
+from .costs import BuildInput, ExceptionSet, WeaponTier, calculate, constellation_costs, fmt, norm, weapon_cost
 from .embeds import breakdown_embed
 from .emojis import element_emoji_name
 from .gamedata import ELEMENTS, TRAVELER_IDS, WEAPON_TYPES, CharacterInfo, WeaponInfo
@@ -56,6 +56,8 @@ def _page_options(
 
 
 class ManualCostView(discord.ui.View):
+    _exceptions: ExceptionSet
+
     def __init__(self, bot: CostBot, *, owner_id: int, guild_id: int | None) -> None:
         super().__init__(timeout=TIMEOUT_SECONDS)
         self.bot = bot
@@ -111,7 +113,7 @@ class ManualCostView(discord.ui.View):
     # ----- rendering ------------------------------------------------------------------------
 
     def embed(self) -> discord.Embed:
-        exceptions = self.bot.exceptions.exception_set(self.guild_id)
+        exceptions = self._exceptions
         results = [calculate(b, self.bot.rules, exceptions) for b in self.team]
 
         if self.character is None:
@@ -148,6 +150,7 @@ class ManualCostView(discord.ui.View):
         return embed
 
     def rebuild(self) -> None:
+        self._exceptions = self.bot.exceptions.exception_set(self.guild_id)
         self.clear_items()
         self.add_item(ElementSelect(self))
         self.add_item(CharacterSelect(self))
@@ -241,8 +244,7 @@ class ManualCostView(discord.ui.View):
         await self.refresh(interaction)
 
     async def on_share(self, interaction: discord.Interaction) -> None:
-        exceptions = self.bot.exceptions.exception_set(self.guild_id)
-        results = [calculate(b, self.bot.rules, exceptions) for b in self.team]
+        results = [calculate(b, self.bot.rules, self._exceptions) for b in self.team]
         embed = breakdown_embed(
             f"{interaction.user.display_name}'s team cost", results, self.bot.icons
         )
@@ -320,7 +322,7 @@ class CharacterSelect(discord.ui.Select["ManualCostView"]):
 
 class ConstellationSelect(discord.ui.Select["ManualCostView"]):
     def __init__(self, view: ManualCostView) -> None:
-        exceptions = view.bot.exceptions.exception_set(view.guild_id)
+        exceptions = view._exceptions
         character = view.character
         icons = view.bot.icons
         options = []
@@ -373,7 +375,7 @@ class WeaponSelect(discord.ui.Select["ManualCostView"]):
             )
             return
 
-        exceptions = view.bot.exceptions.exception_set(view.guild_id)
+        exceptions = view._exceptions
         options = []
         for w in view.weapons():
             tier, cost = weapon_cost(character.name, w.name, w.rarity, view.bot.rules, exceptions)
