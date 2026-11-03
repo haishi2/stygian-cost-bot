@@ -4,13 +4,16 @@ from typing import TYPE_CHECKING
 
 import discord
 from discord import app_commands
+from discord.app_commands import Group
 from discord.ext import commands
+from ..util.perms import is_admin
 
 from ..help_view import HelpView, overview_embed
 
 if TYPE_CHECKING:
     from ..client import CostBot
 
+HIDDEN_CATEGORIES = {"dev", "help"}
 
 class HelpCog(commands.Cog):
     def __init__(self, bot):
@@ -22,38 +25,44 @@ class HelpCog(commands.Cog):
         """
         found = {}
         for top in [*self.bot.tree.get_commands(guild=guild), *self.bot.tree.get_commands()]:
-            if top.name in found or top.name == "dev":
+            if top.name in found or top.name in HIDDEN_CATEGORIES:
                 continue
             cmds = [c for c in top.walk_commands() if isinstance(c, app_commands.Command)] \
                 if isinstance(top, app_commands.Group) else [top]
             found[top.name] = (top, cmds)
         return found
 
-    async def can_use(self, cmd: app_commands.Command, interaction: discord.Interaction) -> bool:
-        bot: CostBot = self.bot
-        root = cmd.root_parent.name if cmd.root_parent else None
+    async def can_use_category(self, category: app_commands.Command | app_commands.Group,
+                               interaction: discord.Interaction) -> bool:
         in_guild = interaction.guild is not None
-
-        match root:
+        match category.name:
             case "cost" | "help":
                 return True
             case "editors":
-                return in_guild and (await bot.is_owner(interaction.user) or interaction.user.guild_permissions.manage_guild)
+                return in_guild and await is_admin(interaction)
             case "exception":
-                if not in_guild:
-                    return False
-                return cmd.name == "list" or await bot.can_edit_exceptions(interaction)
+                # Everyone can use /exception list
+                return in_guild
+            case "dev":
+                return in_guild and await self.bot.is_owner(interaction.user)
         return False
+
+    async def can_use(self, cmd: app_commands.Command, interaction: discord.Interaction) -> bool:
+        category = cmd.root_parent or cmd
+        if not await self.can_use_category(category, interaction):
+            return False
+        if category.name == "exception" and cmd.name != "list":
+            return await self.bot.can_edit_exceptions(interaction)
+        return True
 
     @app_commands.command(name="help", description="Browse the bot's commands")
     async def help(self, interaction: discord.Interaction) -> None:
-        visible = {}
+        allowed_categories = {}
         for name, (top, cmds) in self.categories(interaction.guild).items():
-            allowed = [c for c in cmds if await self.can_use(c, interaction)]
-            if allowed:
-                visible[name] = (top, allowed)
-        view = HelpView(self, visible, owner_id=interaction.user.id)
-        await interaction.response.send_message(embed=overview_embed(visible), view=view, ephemeral=True)
+            if await self.can_use_category(top, interaction):
+                allowed_categories[name] = (top, cmds)
+        view = HelpView(self, allowed_categories, owner_id=interaction.user.id)
+        await interaction.response.send_message(embed=overview_embed(allowed_categories), view=view, ephemeral=True)
         view.message = await interaction.original_response()
 
 async def setup(bot) -> None:
