@@ -17,7 +17,7 @@ log = logging.getLogger(__name__)
 
 EXTENSIONS = ("bot.cogs.cost", "bot.cogs.uid", "bot.cogs.admin", "bot.cogs.owner", "bot.cogs.help")
 STATUS = discord.Status.online
-ACTIVITY = discord.CustomActivity(name="🐳")
+ACTIVITY = discord.CustomActivity(name="🐳 /help")
 
 
 class CostBot(commands.Bot):
