@@ -11,7 +11,7 @@ from .cost.costs import BuildInput, CharacterCost, CostRules, calculate_team
 from .emojis import EmojiRegistry
 from .services.enka_service import EnkaService
 from .objects.gamedata import GameData
-from .services.storage import EditorStore, ExceptionStore, load_rules, seed_file
+from .services.storage import EditorStore, ExceptionStore, UIDStore, load_rules, seed_file
 
 log = logging.getLogger(__name__)
 
@@ -38,6 +38,7 @@ class CostBot(commands.Bot):
         seed_file(settings.editors_path, DATA_DIR / "editors.json")
         self.exceptions = ExceptionStore(settings.exceptions_path)
         self.editors = EditorStore(settings.editors_path)
+        self.uids = UIDStore(settings.uids_path)
         self.icons = EmojiRegistry()
         self.enka = EnkaService(user_agent=settings.enka_user_agent, redis_url=settings.redis_url)
         self.command_mentions: dict[str, str] = {}
@@ -99,6 +100,7 @@ class CostBot(commands.Bot):
         rules = load_rules(self.settings.rules_path)
         self.exceptions.reload()
         self.editors.reload()
+        self.uids.reload()
         self.rules = rules
 
     def calculate(self, builds: list[BuildInput], guild_id: int | None) -> list[CharacterCost]:

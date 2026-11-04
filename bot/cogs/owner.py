@@ -1,7 +1,7 @@
 """Owner-only commands (/dev), registered only in OWNER_GUILD_ID so no other server ever sees them.
 
     /dev exception constellation|base|weapon|remove|list   global exceptions (every server)
-    /dev reload                                            re-read rules/exceptions/editors files
+    /dev reload                                            re-read rules/exceptions/editors/UID files
 
 Every command also checks Bot.is_owner, so a server admin who can see /dev still can't use it.
 """
@@ -45,7 +45,7 @@ class DevCommands(app_commands.Group):
             return True
         raise app_commands.CheckFailure("Only the bot developer can do this.")
 
-    @app_commands.command(name="reload", description="Reload rules, exceptions and editors from disk")
+    @app_commands.command(name="reload", description="Reload rules, exceptions, editors and linked UIDs from disk")
     async def reload(self, interaction: discord.Interaction) -> None:
         try:
             self.bot.reload_files()
@@ -54,7 +54,7 @@ class DevCommands(app_commands.Group):
                 embed=error_embed(f"Reload failed (fix the file and try again):\n```{e}```"), ephemeral=True
             )
             return
-        await interaction.response.send_message("Reloaded rules.json, exceptions.json and editors.json.", ephemeral=True)
+        await interaction.response.send_message("Reloaded rules.json, exceptions.json, editors.json and discordUID.json.", ephemeral=True)
 
 
 async def setup(bot: CostBot) -> None:

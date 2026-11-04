@@ -36,7 +36,7 @@ Both restart automatically after crashes and reboots.
 | Folder | Contents | Notes |
 | --- | --- | --- |
 | `data/` | `rules.json`, plus the starting `exceptions.json` / `editors.json` | Tracked in git, mounted read-only |
-| `state/` | `exceptions.json`, `editors.json` written by the bot | Created on first start from the `data/` copies. Not in git, so **back this up** |
+| `state/` | `exceptions.json`, `editors.json`, `discordUID.json` written by the bot | Created on first start (the first two from the `data/` copies). Not in git, so **back this up** |
 
 - **Code changes:** `git pull && docker compose up -d --build`.
 - **`rules.json` changes:** `git pull`, then `/dev reload` in Discord. No rebuild needed.

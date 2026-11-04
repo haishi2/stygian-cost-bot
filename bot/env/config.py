@@ -37,6 +37,7 @@ class Settings:
     rules_path: Path = DATA_DIR / "rules.json"
     exceptions_path: Path = DATA_DIR / "exceptions.json"
     editors_path: Path = DATA_DIR / "editors.json"
+    uids_path: Path = DATA_DIR / "discordUID.json"
 
 
 def load_settings() -> Settings:
@@ -61,4 +62,5 @@ def load_settings() -> Settings:
         enka_user_agent=os.getenv("ENKA_USER_AGENT", "StygianCostCalc/1.0").strip(),
         exceptions_path=state_dir / "exceptions.json",
         editors_path=state_dir / "editors.json",
+        uids_path=state_dir / "discordUID.json",
     )

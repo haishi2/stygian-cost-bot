@@ -1,4 +1,4 @@
-"""JSON-file persistence for cost rules, exceptions and per-guild editors.
+"""JSON-file persistence for cost rules, exceptions, per-guild editors and linked UIDs.
 
 Files are small and hand-editable; writes are atomic (temp file + rename) and serialised
 with a lock so concurrent commands can't interleave.
@@ -192,3 +192,40 @@ class EditorStore:
             users.discard(user_id)
             self._save()
             return True
+
+
+class UIDStore:
+    """Genshin UIDs that users have linked to their Discord account (one per user)."""
+
+    def __init__(self, path: Path) -> None:
+        self.path = path
+        self._lock = asyncio.Lock()
+        self._uids: dict[int, int] = {}
+        self.reload()
+
+    def reload(self) -> None:
+        data = _read_json(self.path, {"users": {}})
+        self._uids = {int(user_id): int(uid) for user_id, uid in data.get("users", {}).items()}
+
+    def _save(self) -> None:
+        _write_json(self.path, {"users": {str(user_id): uid for user_id, uid in sorted(self._uids.items())}})
+
+    def get(self, user_id: int) -> int | None:
+        return self._uids.get(user_id)
+
+    async def set(self, user_id: int, uid: int) -> int | None:
+        """Link `uid` to the user, replacing any earlier one. Returns the previous UID."""
+        async with self._lock:
+            previous = self._uids.get(user_id)
+            if previous != uid:
+                self._uids[user_id] = uid
+                self._save()
+            return previous
+
+    async def remove(self, user_id: int) -> int | None:
+        """Unlink the user's UID. Returns the removed UID, or None if they had none."""
+        async with self._lock:
+            uid = self._uids.pop(user_id, None)
+            if uid is not None:
+                self._save()
+            return uid

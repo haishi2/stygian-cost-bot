@@ -21,7 +21,7 @@ from bot.emojis import (
     weapon_emoji_name,
 )
 from bot.objects.gamedata import CharacterInfo, ConstellationInfo, GameData, WeaponInfo
-from bot.services.storage import EditorStore, ExceptionStore
+from bot.services.storage import EditorStore, ExceptionStore, UIDStore
 
 ROOT = Path(__file__).resolve().parent.parent
 RULES = CostRules.from_dict(json.loads((ROOT / "data" / "rules.json").read_text()))
@@ -158,6 +158,23 @@ class StorageTests(unittest.TestCase):
                 self.assertFalse(store.is_editor(2, 42))
                 self.assertTrue(await store.remove(1, 42))
                 self.assertFalse(EditorStore(path).is_editor(1, 42))
+
+            asyncio.run(run())
+
+    def test_uids(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "discordUID.json"
+            store = UIDStore(path)
+
+            async def run():
+                self.assertIsNone(store.get(42))
+                self.assertIsNone(await store.set(42, 700000001))
+                self.assertEqual(UIDStore(path).get(42), 700000001)
+                self.assertEqual(await store.set(42, 700000002), 700000001)
+                self.assertEqual(UIDStore(path).get(42), 700000002)
+                self.assertEqual(await store.remove(42), 700000002)
+                self.assertIsNone(await store.remove(42))
+                self.assertIsNone(UIDStore(path).get(42))
 
             asyncio.run(run())
 

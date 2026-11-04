@@ -8,3 +8,5 @@ __pycache__/
 state/
 /context.md
 .enka_py/
+# Linked UIDs are user data; only written here when STATE_DIR is unset (local runs)
+/data/discordUID.json
