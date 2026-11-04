@@ -75,7 +75,7 @@ def overview_embed(visible: dict[str, tuple[Command | Group, list[Command]]]) ->
         description="Pick a category below to see its commands.\n\n" + "\n".join(lines),
         color=COLOR,
     )
-    embed.set_footer(text="Click a command on its page to put it in your message box.")
+    embed.set_footer(text="Does a command look different than expected? Try refreshing discord with ctrl + R (windows) and cmd + r (mac)")
     return embed
 
 
