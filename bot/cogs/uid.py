@@ -42,7 +42,7 @@ class UidCog(commands.Cog):
                 await interaction.followup.send(embed=error_embed(e.message, title="Couldn't link that UID"))
                 return
             player = f"**{uid}**"
-            note = f"\n-# Couldn't check it with Enka right now: {e.message}"
+            note = f"\n-# Couldn't check uid with Enka right now: {e.message}"
         else:
             player = f"**{uid}** ({showcase.player.nickname or 'Traveller'})"
             note = ""
