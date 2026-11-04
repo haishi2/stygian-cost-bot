@@ -49,7 +49,10 @@ Both restart automatically after crashes and reboots.
 | Command | Who | What it does |
 | --- | --- | --- |
 | `/cost manual` | Everyone | Opens a private team builder: element filter, character, constellation and weapon dropdowns, plus **Add / Undo / Clear / Share** buttons. **Share** posts the result publicly. |
-| `/cost uid <uid> [characters]` | Everyone | Breaks down costs from a player's Enka showcase. `characters` is an optional comma-separated list (e.g. `ayato, kazuha`); leave it empty for the whole showcase. |
+| `/cost uid [uid] [characters]` | Everyone | Breaks down costs from a player's Enka showcase. Leave `uid` empty to use the one you linked with `/uid link`. `characters` is an optional comma-separated list (e.g. `ayato, kazuha`); leave it empty for the whole showcase. |
+| `/uid link <uid>` | Everyone | Links your Genshin UID to your Discord account (checked with Enka). Linking again replaces it. |
+| `/uid unlink` | Everyone | Removes your linked UID. |
+| `/uid show` | Everyone | Shows your linked UID. |
 | `/exception constellation <character> <constellation> <cost> [note]` | Editors | Overrides one constellation's cost in this server (e.g. Ayato C3 → 0). |
 | `/exception base <character> <cost> [note]` | Editors | Overrides a character's base cost in this server. |
 | `/exception weapon <weapon> <cost> [character] [note]` | Editors | Overrides a weapon's cost in this server, for everyone or for one character only. |
@@ -69,7 +72,7 @@ They're also limited to the developer.
 | `/dev exception constellation\|base\|weapon ...` | Same options as `/exception`, but the exception applies in **every** server. |
 | `/dev exception remove <id>` | Removes a global exception. |
 | `/dev exception list [character]` | Shows only the global exceptions. |
-| `/dev reload` | Re-reads the three JSON files after you edit them by hand. |
+| `/dev reload` | Re-reads the JSON files (rules, exceptions, editors, linked UIDs) after you edit them by hand. |
 
 **Who counts as what:**
 - **Editors:** the bot owner, members with **Manage Server**, and anyone added with `/editors add`.

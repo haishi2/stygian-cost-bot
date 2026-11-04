@@ -37,10 +37,21 @@ class CostCog(commands.Cog):
 
     @cost.command(name="uid", description="Calculate costs from a player's in game showcase")
     @app_commands.describe(
-        uid="Genshin Impact UID",
+        uid="Genshin Impact UID. Leave empty to use the one you linked with /uid link.",
         characters="Comma-separated character names. Leave empty to display entire showcase.",
     )
-    async def uid(self, interaction: discord.Interaction, uid: str, characters: str | None = None) -> None:
+    async def uid(self, interaction: discord.Interaction, uid: str | None = None, characters: str | None = None) -> None:
+        if uid is None:
+            linked = self.bot.uids.get(interaction.user.id)
+            if linked is None:
+                link = self.bot.command_mentions.get("uid link", "`/uid link`")
+                await interaction.response.send_message(
+                    embed=error_embed(f"Enter a `uid`, or link a uid with {link}.", title="No UID given"),
+                    ephemeral=True,
+                )
+                return
+            uid = str(linked)
+
         requested, unknown = self._parse_requested(characters)
         if characters and not requested:
             await interaction.response.send_message(

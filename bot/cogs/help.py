@@ -35,7 +35,7 @@ class HelpCog(commands.Cog):
                                interaction: discord.Interaction) -> bool:
         in_guild = interaction.guild is not None
         match category.name:
-            case "cost" | "help":
+            case "cost" | "uid" | "help":
                 return True
             case "editors":
                 return in_guild and await is_admin(interaction)
