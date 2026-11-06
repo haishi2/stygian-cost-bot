@@ -50,17 +50,17 @@ def describe_enka_error(error: Exception) -> ShowcaseError:
         case WrongUIDFormatError():
             return ShowcaseError("That UID isn't valid. Genshin UIDs are 9 or 10 digits.")
         case PlayerDoesNotExistError():
-            return ShowcaseError("No player exists with that UID. Double-check it and the server region.")
+            return ShowcaseError("No player exists with that UID.")
         case GameMaintenanceError():
             return ShowcaseError("Genshin Impact is under maintenance, so Enka can't fetch profiles right now.", retryable=True)
         case RateLimitedError():
-            return ShowcaseError("Enka.Network is rate-limiting us. Try again in a minute.", retryable=True)
+            return ShowcaseError("Rate limited by Enka, try again in a minute.", retryable=True)
         case GeneralServerError() | AlgoScrewedUpMassivelyError():
-            return ShowcaseError("Enka.Network had a server error. Try again shortly.", retryable=True)
+            return ShowcaseError("Enka server error, try again.", retryable=True)
         case GatewayTimeoutError() | APIRequestTimeoutError():
-            return ShowcaseError("Enka.Network took too long to respond. Try again shortly.", retryable=True)
+            return ShowcaseError("Enka took too long to respond, try again shortly.", retryable=True)
         case EnkaAPIError():
-            return ShowcaseError("Enka.Network returned an unexpected error. Try again later.", retryable=True)
+            return ShowcaseError("Enka returned an unexpected error, try again later.", retryable=True)
         case _:
             return ShowcaseError("Something went wrong while reading this profile.")
 

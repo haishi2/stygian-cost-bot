@@ -76,7 +76,7 @@ def breakdown_embed(
     embed = discord.Embed(title=title, description="\n".join(parts)[:4096], color=COLOR)
     for i, result in enumerate(results[:MAX_FIELDS], start=1):
         name, value = character_field(result, emojis, i)
-        embed.add_field(name=name, value=value, inline=False)
+        embed.add_field(name=name, value=value, inline=True)
     if footer:
         embed.set_footer(text=footer)
     return embed
