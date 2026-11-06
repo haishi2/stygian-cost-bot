@@ -94,23 +94,19 @@ class ManualCostView(discord.ui.View):
         self.weapon = None
         self.weapon_page = 0
 
-    def start_editing(self, index: int) -> bool:
-        """Load team member `index` into the menus. False if its character or weapon is unknown."""
+    def start_editing(self, index: int) -> None:
+        """Load team member `index` into the menus."""
         build = self.team[index]
-        gamedata = self.bot.gamedata
-        character = gamedata.character(build.character_id) if build.character_id else None
-        weapon = gamedata.weapon(build.weapon_id) if build.weapon_id is not None else None
-        if character is None or weapon is None:
-            return False
+        # Builder members are always made from GameData, so both ids resolve.
+        character = self.bot.gamedata.character(build.character_id or "")
+        weapon = self.bot.gamedata.weapon(build.weapon_id or 0)
+        assert character is not None and weapon is not None
         self.picking = False
         self.editing = index
         self.character, self.constellation, self.weapon = character, build.constellation, weapon
         self.element = character.element
-        char_ids = [c.id for c in self.characters()]
-        weapon_ids = [w.id for w in self.weapons()]
-        self.char_page = char_ids.index(character.id) // PAGE_SIZE if character.id in char_ids else 0
-        self.weapon_page = weapon_ids.index(weapon.id) // PAGE_SIZE if weapon.id in weapon_ids else 0
-        return True
+        self.char_page = [c.id for c in self.characters()].index(character.id) // PAGE_SIZE
+        self.weapon_page = [w.id for w in self.weapons()].index(weapon.id) // PAGE_SIZE
 
     def _build(self, character: CharacterInfo, constellation: int, weapon: WeaponInfo) -> BuildInput:
         return BuildInput(
@@ -153,7 +149,7 @@ class ManualCostView(discord.ui.View):
 
         label = "**Selected:**" if self.editing is None else f"**Editing #{self.editing + 1}:**"
         if self.picking:
-            intro = "Choose the team member to edit in the first menu, or press **Cancel**."
+            intro = "Choose the team member to edit in the first menu, or press **Cancel** to go back."
         elif self.character is None:
             intro = "Pick a character, a constellation and a weapon, then press **Add**. Filter characters by element using the element input."
         elif self.weapon is None:
@@ -165,7 +161,7 @@ class ManualCostView(discord.ui.View):
             preview = calculate(
                 self._build(self.character, self.constellation, self.weapon), self.bot.rules, exceptions
             )
-            action = "Press **Add** to put it on the team." if self.editing is None else "Press **Save** to update it."
+            action = "Press **Add** to put it on the team." if self.editing is None else "Press **Save** to update the character."
             intro = (
                 f"{label} {self.bot.icons.mention(self.character.emoji_name)}{self.character.display_name}"
                 f" · C{self.constellation} · {self.bot.icons.mention(self.weapon.emoji_name)}{self.weapon.name}"
@@ -265,16 +261,10 @@ class ManualCostView(discord.ui.View):
     # ----- buttons --------------------------------------------------------------------------
 
     async def on_add(self, interaction: discord.Interaction) -> None:
-        if self.character is None or self.weapon is None:
-            await interaction.response.send_message("Pick a character and a weapon first.", ephemeral=True)
-            return
+        # Add is disabled until both are picked, and the character menu hides team members.
+        assert self.character is not None and self.weapon is not None
         if self.editing is None and len(self.team) >= MAX_TEAM:
             await interaction.response.send_message(f"A team can have at most {MAX_TEAM} characters.", ephemeral=True)
-            return
-        if any(norm(b.character) == norm(self.character.name) for i, b in enumerate(self.team) if i != self.editing):
-            await interaction.response.send_message(
-                f"{self.character.display_name} is already on the team. Use **Edit** to change it.", ephemeral=True
-            )
             return
 
         build = self._build(self.character, self.constellation, self.weapon)
@@ -296,8 +286,7 @@ class ManualCostView(discord.ui.View):
         await self.refresh(interaction)
 
     async def on_undo(self, interaction: discord.Interaction) -> None:
-        if self.team:
-            self.team.pop()
+        self.team.pop()
         await self.refresh(interaction)
 
     async def on_clear(self, interaction: discord.Interaction) -> None:
@@ -358,9 +347,7 @@ class TeamSelect(discord.ui.Select["ManualCostView"]):
     async def callback(self, interaction: discord.Interaction) -> None:
         view = self.view
         assert view is not None
-        if not view.start_editing(int(self.values[0])):
-            await interaction.response.send_message("Couldn't load that team member. Try another one.", ephemeral=True)
-            return
+        view.start_editing(int(self.values[0]))
         await view.refresh(interaction)
 
 
@@ -383,7 +370,7 @@ class CharacterSelect(discord.ui.Select["ManualCostView"]):
         if not options:
             # Everyone matching the element filter is already on the team.
             super().__init__(
-                placeholder="Everyone here is already on the team",
+                placeholder="Everyone in this element is already on the team",
                 options=[discord.SelectOption(label="-", value=NO_OPTION)],
                 row=1,
                 disabled=True,
