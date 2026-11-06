@@ -2,7 +2,10 @@
 
 Layout (Discord allows five rows):
     1. element filter      2. character      3. constellation      4. weapon
-    5. [Add] [Undo] [Clear] [Share]
+    5. [Add] [Edit] [Undo] [Clear] [Share]
+
+Editing: Edit swaps row 1 for a list of team members. Picking one loads it into the menus,
+Add becomes Save (replaces that member) and Edit becomes Cancel.
 
 Select menus hold at most 25 options, so long lists page in place via "previous/next page" options.
 """
@@ -29,7 +32,7 @@ PAGE_SIZE = 23  # 25 options minus the two page-navigation entries
 PREV_PAGE = "__prev__"
 NEXT_PAGE = "__next__"
 ALL_ELEMENTS = "__all__"
-NO_WEAPON = "__none__"  # placeholder value for the disabled weapon menu
+NO_OPTION = "__none__"  # placeholder value for disabled menus
 KEYCAPS = ["0️⃣", "1️⃣", "2️⃣", "3️⃣", "4️⃣", "5️⃣", "6️⃣"]
 MAX_TEAM = 12
 TIMEOUT_SECONDS = 600  # builder closes after 10 minutes without a click
@@ -75,9 +78,39 @@ class ManualCostView(discord.ui.View):
         self.constellation = 0
         self.weapon: WeaponInfo | None = None
         self.team: list[BuildInput] = []
+        self.picking = False
+        self.editing: int | None = None
         self.rebuild()
 
     # ----- state helpers -------------------------------------------------------------------
+
+    @property
+    def in_edit_mode(self) -> bool:
+        return self.picking or self.editing is not None
+
+    def _clear_selection(self) -> None:
+        self.character = None
+        self.constellation = 0
+        self.weapon = None
+        self.weapon_page = 0
+
+    def start_editing(self, index: int) -> bool:
+        """Load team member `index` into the menus. False if its character or weapon is unknown."""
+        build = self.team[index]
+        gamedata = self.bot.gamedata
+        character = gamedata.character(build.character_id) if build.character_id else None
+        weapon = gamedata.weapon(build.weapon_id) if build.weapon_id is not None else None
+        if character is None or weapon is None:
+            return False
+        self.picking = False
+        self.editing = index
+        self.character, self.constellation, self.weapon = character, build.constellation, weapon
+        self.element = character.element
+        char_ids = [c.id for c in self.characters()]
+        weapon_ids = [w.id for w in self.weapons()]
+        self.char_page = char_ids.index(character.id) // PAGE_SIZE if character.id in char_ids else 0
+        self.weapon_page = weapon_ids.index(weapon.id) // PAGE_SIZE if weapon.id in weapon_ids else 0
+        return True
 
     def _build(self, character: CharacterInfo, constellation: int, weapon: WeaponInfo) -> BuildInput:
         return BuildInput(
@@ -91,12 +124,14 @@ class ManualCostView(discord.ui.View):
         )
 
     def characters(self) -> list[CharacterInfo]:
+        taken = {norm(b.character) for i, b in enumerate(self.team) if i != self.editing}
         return [
             c
             for c in self.bot.gamedata.characters
             # One Traveler per element is enough; both twins cost the same.
             if (self.element is None or c.element == self.element)
             and not (c.avatar_id in TRAVELER_IDS and c.avatar_id != min(TRAVELER_IDS))
+            and norm(c.name) not in taken
         ]
 
     def weapons(self) -> list[WeaponInfo]:
@@ -116,21 +151,25 @@ class ManualCostView(discord.ui.View):
         exceptions = self._exceptions
         results = [calculate(b, self.bot.rules, exceptions) for b in self.team]
 
-        if self.character is None:
+        label = "**Selected:**" if self.editing is None else f"**Editing #{self.editing + 1}:**"
+        if self.picking:
+            intro = "Choose the team member to edit in the first menu, or press **Cancel**."
+        elif self.character is None:
             intro = "Pick a character, a constellation and a weapon, then press **Add**. Filter characters by element using the element input."
         elif self.weapon is None:
             intro = (
-                f"**Selected:** {self.bot.icons.mention(self.character.emoji_name)}{self.character.display_name}"
+                f"{label} {self.bot.icons.mention(self.character.emoji_name)}{self.character.display_name}"
                 f" · C{self.constellation}\nNow pick a weapon."
             )
         else:
             preview = calculate(
                 self._build(self.character, self.constellation, self.weapon), self.bot.rules, exceptions
             )
+            action = "Press **Add** to put it on the team." if self.editing is None else "Press **Save** to update it."
             intro = (
-                f"**Selected:** {self.bot.icons.mention(self.character.emoji_name)}{self.character.display_name}"
+                f"{label} {self.bot.icons.mention(self.character.emoji_name)}{self.character.display_name}"
                 f" · C{self.constellation} · {self.bot.icons.mention(self.weapon.emoji_name)}{self.weapon.name}"
-                f" → **{fmt(preview.total)}** cost\nPress **Add** to put it on the team."
+                f" → **{fmt(preview.total)}** cost\n{action}"
             )
 
         rules = self.bot.rules
@@ -152,24 +191,35 @@ class ManualCostView(discord.ui.View):
     def rebuild(self) -> None:
         self._exceptions = self.bot.exceptions.exception_set(self.guild_id)
         self.clear_items()
-        self.add_item(ElementSelect(self))
+        self.add_item(TeamSelect(self) if self.picking else ElementSelect(self))
         self.add_item(CharacterSelect(self))
         self.add_item(ConstellationSelect(self))
         self.add_item(WeaponSelect(self))
 
-        add = discord.ui.Button(label="Add", style=discord.ButtonStyle.success, emoji="➕", row=4)
+        saving = self.editing is not None
+        add = discord.ui.Button(
+            label="Save" if saving else "Add", style=discord.ButtonStyle.success, emoji="💾" if saving else "➕", row=4
+        )
         add.disabled = self.character is None or self.weapon is None
         add.callback = self.on_add
+        edit = discord.ui.Button(
+            label="Cancel" if self.in_edit_mode else "Edit",
+            style=discord.ButtonStyle.secondary,
+            emoji="✖️" if self.in_edit_mode else "✏️",
+            row=4,
+        )
+        edit.disabled = not self.team
+        edit.callback = self.on_edit
         undo = discord.ui.Button(label="Undo", style=discord.ButtonStyle.secondary, emoji="↩️", row=4)
-        undo.disabled = not self.team
+        undo.disabled = not self.team or self.in_edit_mode
         undo.callback = self.on_undo
         clear = discord.ui.Button(label="Clear", style=discord.ButtonStyle.danger, emoji="🗑️", row=4)
-        clear.disabled = not self.team
+        clear.disabled = not self.team or self.in_edit_mode
         clear.callback = self.on_clear
         share = discord.ui.Button(label="Share", style=discord.ButtonStyle.primary, emoji="📤", row=4)
         share.disabled = not self.team
         share.callback = self.on_share
-        for button in (add, undo, clear, share):
+        for button in (add, edit, undo, clear, share):
             self.add_item(button)
 
     async def refresh(self, interaction: discord.Interaction) -> None:
@@ -218,20 +268,31 @@ class ManualCostView(discord.ui.View):
         if self.character is None or self.weapon is None:
             await interaction.response.send_message("Pick a character and a weapon first.", ephemeral=True)
             return
-        if len(self.team) >= MAX_TEAM:
+        if self.editing is None and len(self.team) >= MAX_TEAM:
             await interaction.response.send_message(f"A team can have at most {MAX_TEAM} characters.", ephemeral=True)
             return
-        if any(norm(b.character) == norm(self.character.name) for b in self.team):
+        if any(norm(b.character) == norm(self.character.name) for i, b in enumerate(self.team) if i != self.editing):
             await interaction.response.send_message(
-                f"{self.character.display_name} is already on the team. Undo or clear to change it.", ephemeral=True
+                f"{self.character.display_name} is already on the team. Use **Edit** to change it.", ephemeral=True
             )
             return
 
-        self.team.append(self._build(self.character, self.constellation, self.weapon))
-        self.character = None
-        self.constellation = 0
-        self.weapon = None
-        self.weapon_page = 0
+        build = self._build(self.character, self.constellation, self.weapon)
+        if self.editing is None:
+            self.team.append(build)
+        else:
+            self.team[self.editing] = build
+            self.editing = None
+        self._clear_selection()
+        await self.refresh(interaction)
+
+    async def on_edit(self, interaction: discord.Interaction) -> None:
+        if self.in_edit_mode:
+            self.picking = False
+            self.editing = None
+        else:
+            self.picking = True
+        self._clear_selection()
         await self.refresh(interaction)
 
     async def on_undo(self, interaction: discord.Interaction) -> None:
@@ -276,16 +337,38 @@ class ElementSelect(discord.ui.Select["ManualCostView"]):
         await view.refresh(interaction)
 
 
+class TeamSelect(discord.ui.Select["ManualCostView"]):
+    """Takes the element filter's place after pressing Edit: which team member to change."""
+
+    def __init__(self, view: ManualCostView) -> None:
+        gamedata = view.bot.gamedata
+        options = []
+        for i, b in enumerate(view.team):
+            character = gamedata.character(b.character_id) if b.character_id else None
+            options.append(
+                discord.SelectOption(
+                    label=f"{i + 1}. {character.display_name if character else b.character}"[:100],
+                    value=str(i),
+                    description=f"C{b.constellation} · {b.weapon}"[:100],
+                    emoji=view.bot.icons.get(character.emoji_name) if character else None,
+                )
+            )
+        super().__init__(placeholder="Choose a team member to edit", options=options, row=0)
+
+    async def callback(self, interaction: discord.Interaction) -> None:
+        view = self.view
+        assert view is not None
+        if not view.start_editing(int(self.values[0])):
+            await interaction.response.send_message("Couldn't load that team member. Try another one.", ephemeral=True)
+            return
+        await view.refresh(interaction)
+
+
 class CharacterSelect(discord.ui.Select["ManualCostView"]):
     def __init__(self, view: ManualCostView) -> None:
         rules = view.bot.rules
         options = []
-        current_chars_in_team = [char.character for char in view.team]
-
         for c in view.characters():
-            if c.name in current_chars_in_team:
-                continue
-
             tier = rules.character_tier(c.name, c.rarity)
             element = ELEMENTS.get(c.element, (c.element,))[0]
             options.append(
@@ -297,10 +380,18 @@ class CharacterSelect(discord.ui.Select["ManualCostView"]):
                     default=view.character is not None and view.character.id == c.id,
                 )
             )
-        # The element filter only offers elements that have characters, so this is never empty.
+        if not options:
+            # Everyone matching the element filter is already on the team.
+            super().__init__(
+                placeholder="Everyone here is already on the team",
+                options=[discord.SelectOption(label="-", value=NO_OPTION)],
+                row=1,
+                disabled=True,
+            )
+            return
         shown, view.char_page, pages = _page_options(options, view.char_page)
         placeholder = "Choose a character" + (f" (page {view.char_page + 1}/{pages})" if pages > 1 else "")
-        super().__init__(placeholder=placeholder, options=shown, row=1)
+        super().__init__(placeholder=placeholder, options=shown, row=1, disabled=view.picking)
 
     async def callback(self, interaction: discord.Interaction) -> None:
         view = self.view
@@ -369,7 +460,7 @@ class WeaponSelect(discord.ui.Select["ManualCostView"]):
         if character is None:
             super().__init__(
                 placeholder="Pick a character first",
-                options=[discord.SelectOption(label="-", value=NO_WEAPON)],
+                options=[discord.SelectOption(label="-", value=NO_OPTION)],
                 row=3,
                 disabled=True,
             )
