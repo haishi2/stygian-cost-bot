@@ -50,7 +50,7 @@ def character_field(result: CharacterCost, emojis: EmojiRegistry, index: int) ->
 
     for exc in result.exceptions:
         note = f" — {exc.note}" if exc.note else ""
-        lines.append(f"📌 Exception `{exc.id}`: {exc.describe()}{note}")
+        lines.append(f"**Exceptions:**\n{exc.describe()}{note}")
 
     value = "\n".join(lines)
     return name, value[:1024]
