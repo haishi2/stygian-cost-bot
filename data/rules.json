@@ -4,7 +4,7 @@
     "limited_five_star": {"base": 1, "per_constellation": 1},
     "standard_five_star": {"base": 0, "per_constellation": 0},
     "four_star": {"base": 0, "per_constellation": 0},
-    "weapon": {"signature": 1, "limited_five_star": 0.5, "standard_five_star": 0, "below_five_star": 0}
+    "weapon": {"signature": 1, "limited_five_star": 1, "standard_five_star": 0, "below_five_star": 0}
   },
   "standard_characters": [
     "Jean",

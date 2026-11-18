@@ -1,12 +1,2266 @@
 {
   "global": [
     {
-      "id": "ayato-c3",
+      "id": "chasca-c4",
       "type": "constellation",
-      "character": "Tartaglia",
+      "character": "Chasca",
+      "constellation": 4,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "chasca-c5",
+      "type": "constellation",
+      "character": "Chasca",
+      "constellation": 5,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "chasca-c6",
+      "type": "constellation",
+      "character": "Chasca",
+      "constellation": 6,
+      "cost": 8,
+      "note": "Not allowed at C6 or higher",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "kaedehara-kazuha-base",
+      "type": "base",
+      "character": "Kaedehara Kazuha",
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "kaedehara-kazuha-c1",
+      "type": "constellation",
+      "character": "Kaedehara Kazuha",
+      "constellation": 1,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "kaedehara-kazuha-c3",
+      "type": "constellation",
+      "character": "Kaedehara Kazuha",
       "constellation": 3,
       "cost": 0,
-      "note": "bricked",
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "kaedehara-kazuha-c4",
+      "type": "constellation",
+      "character": "Kaedehara Kazuha",
+      "constellation": 4,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "kaedehara-kazuha-c5",
+      "type": "constellation",
+      "character": "Kaedehara Kazuha",
+      "constellation": 5,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "yumemizuki-mizuki-c1",
+      "type": "constellation",
+      "character": "Yumemizuki Mizuki",
+      "constellation": 1,
+      "cost": 1,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "yumemizuki-mizuki-c2",
+      "type": "constellation",
+      "character": "Yumemizuki Mizuki",
+      "constellation": 2,
+      "cost": 1,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "yumemizuki-mizuki-c6",
+      "type": "constellation",
+      "character": "Yumemizuki Mizuki",
+      "constellation": 6,
+      "cost": 1,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "varka-c4",
+      "type": "constellation",
+      "character": "Varka",
+      "constellation": 4,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "varka-c5",
+      "type": "constellation",
+      "character": "Varka",
+      "constellation": 5,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "varka-c6",
+      "type": "constellation",
+      "character": "Varka",
+      "constellation": 6,
+      "cost": 8,
+      "note": "Not allowed at C6 or higher",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "venti-base",
+      "type": "base",
+      "character": "Venti",
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "venti-c2",
+      "type": "constellation",
+      "character": "Venti",
+      "constellation": 2,
+      "cost": 2,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "venti-c4",
+      "type": "constellation",
+      "character": "Venti",
+      "constellation": 4,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "venti-c5",
+      "type": "constellation",
+      "character": "Venti",
+      "constellation": 5,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "venti-c6",
+      "type": "constellation",
+      "character": "Venti",
+      "constellation": 6,
+      "cost": 8,
+      "note": "Not allowed at C6 or higher",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "vesna-c6",
+      "type": "constellation",
+      "character": "Vesna",
+      "constellation": 6,
+      "cost": 8,
+      "note": "Not allowed at C6 or higher",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "wanderer-base",
+      "type": "base",
+      "character": "Wanderer",
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "wanderer-c1",
+      "type": "constellation",
+      "character": "Wanderer",
+      "constellation": 1,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "wanderer-c3",
+      "type": "constellation",
+      "character": "Wanderer",
+      "constellation": 3,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "wanderer-c4",
+      "type": "constellation",
+      "character": "Wanderer",
+      "constellation": 4,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "wanderer-c5",
+      "type": "constellation",
+      "character": "Wanderer",
+      "constellation": 5,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "wanderer-c6",
+      "type": "constellation",
+      "character": "Wanderer",
+      "constellation": 6,
+      "cost": 5,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "xianyun-base",
+      "type": "base",
+      "character": "Xianyun",
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "xianyun-c1",
+      "type": "constellation",
+      "character": "Xianyun",
+      "constellation": 1,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "xianyun-c2",
+      "type": "constellation",
+      "character": "Xianyun",
+      "constellation": 2,
+      "cost": 2,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "xianyun-c3",
+      "type": "constellation",
+      "character": "Xianyun",
+      "constellation": 3,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "xianyun-c4",
+      "type": "constellation",
+      "character": "Xianyun",
+      "constellation": 4,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "xianyun-c5",
+      "type": "constellation",
+      "character": "Xianyun",
+      "constellation": 5,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "xianyun-c6",
+      "type": "constellation",
+      "character": "Xianyun",
+      "constellation": 6,
+      "cost": 8,
+      "note": "Not allowed at C6 or higher",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "xiao-base",
+      "type": "base",
+      "character": "Xiao",
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "xiao-c1",
+      "type": "constellation",
+      "character": "Xiao",
+      "constellation": 1,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "xiao-c2",
+      "type": "constellation",
+      "character": "Xiao",
+      "constellation": 2,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "xiao-c3",
+      "type": "constellation",
+      "character": "Xiao",
+      "constellation": 3,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "xiao-c4",
+      "type": "constellation",
+      "character": "Xiao",
+      "constellation": 4,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "xiao-c5",
+      "type": "constellation",
+      "character": "Xiao",
+      "constellation": 5,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "xiao-c6",
+      "type": "constellation",
+      "character": "Xiao",
+      "constellation": 6,
+      "cost": 3,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "albedo-base",
+      "type": "base",
+      "character": "Albedo",
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "albedo-c1",
+      "type": "constellation",
+      "character": "Albedo",
+      "constellation": 1,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "albedo-c2",
+      "type": "constellation",
+      "character": "Albedo",
+      "constellation": 2,
+      "cost": 2,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "albedo-c4",
+      "type": "constellation",
+      "character": "Albedo",
+      "constellation": 4,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "albedo-c5",
+      "type": "constellation",
+      "character": "Albedo",
+      "constellation": 5,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "albedo-c6",
+      "type": "constellation",
+      "character": "Albedo",
+      "constellation": 6,
+      "cost": 8,
+      "note": "Not allowed at C6 or higher",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "arataki-itto-base",
+      "type": "base",
+      "character": "Arataki Itto",
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "arataki-itto-c1",
+      "type": "constellation",
+      "character": "Arataki Itto",
+      "constellation": 1,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "arataki-itto-c2",
+      "type": "constellation",
+      "character": "Arataki Itto",
+      "constellation": 2,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "arataki-itto-c3",
+      "type": "constellation",
+      "character": "Arataki Itto",
+      "constellation": 3,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "arataki-itto-c5",
+      "type": "constellation",
+      "character": "Arataki Itto",
+      "constellation": 5,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "chiori-base",
+      "type": "base",
+      "character": "Chiori",
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "chiori-c1",
+      "type": "constellation",
+      "character": "Chiori",
+      "constellation": 1,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "chiori-c4",
+      "type": "constellation",
+      "character": "Chiori",
+      "constellation": 4,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "chiori-c5",
+      "type": "constellation",
+      "character": "Chiori",
+      "constellation": 5,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "chiori-c6",
+      "type": "constellation",
+      "character": "Chiori",
+      "constellation": 6,
+      "cost": 8,
+      "note": "Not allowed at C6 or higher",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "navia-base",
+      "type": "base",
+      "character": "Navia",
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "navia-c1",
+      "type": "constellation",
+      "character": "Navia",
+      "constellation": 1,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "navia-c4",
+      "type": "constellation",
+      "character": "Navia",
+      "constellation": 4,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "navia-c5",
+      "type": "constellation",
+      "character": "Navia",
+      "constellation": 5,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "navia-c6",
+      "type": "constellation",
+      "character": "Navia",
+      "constellation": 6,
+      "cost": 8,
+      "note": "Not allowed at C6 or higher",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "linnea-base",
+      "type": "base",
+      "character": "Linnea",
+      "cost": 2,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "linnea-c3",
+      "type": "constellation",
+      "character": "Linnea",
+      "constellation": 3,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "linnea-c4",
+      "type": "constellation",
+      "character": "Linnea",
+      "constellation": 4,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "linnea-c5",
+      "type": "constellation",
+      "character": "Linnea",
+      "constellation": 5,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "linnea-c6",
+      "type": "constellation",
+      "character": "Linnea",
+      "constellation": 6,
+      "cost": 8,
+      "note": "Not allowed at C6 or higher",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "xilonen-c1",
+      "type": "constellation",
+      "character": "Xilonen",
+      "constellation": 1,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "xilonen-c2",
+      "type": "constellation",
+      "character": "Xilonen",
+      "constellation": 2,
+      "cost": 2,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "xilonen-c4",
+      "type": "constellation",
+      "character": "Xilonen",
+      "constellation": 4,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "xilonen-c5",
+      "type": "constellation",
+      "character": "Xilonen",
+      "constellation": 5,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "xilonen-c6",
+      "type": "constellation",
+      "character": "Xilonen",
+      "constellation": 6,
+      "cost": 8,
+      "note": "Not allowed at C6 or higher",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "zhongli-base",
+      "type": "base",
+      "character": "Zhongli",
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "zhongli-c1",
+      "type": "constellation",
+      "character": "Zhongli",
+      "constellation": 1,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "zhongli-c2",
+      "type": "constellation",
+      "character": "Zhongli",
+      "constellation": 2,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "zhongli-c3",
+      "type": "constellation",
+      "character": "Zhongli",
+      "constellation": 3,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "zhongli-c4",
+      "type": "constellation",
+      "character": "Zhongli",
+      "constellation": 4,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "zhongli-c5",
+      "type": "constellation",
+      "character": "Zhongli",
+      "constellation": 5,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "zhongli-c6",
+      "type": "constellation",
+      "character": "Zhongli",
+      "constellation": 6,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "zibai-c2",
+      "type": "constellation",
+      "character": "Zibai",
+      "constellation": 2,
+      "cost": 2,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "zibai-c4",
+      "type": "constellation",
+      "character": "Zibai",
+      "constellation": 4,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "zibai-c6",
+      "type": "constellation",
+      "character": "Zibai",
+      "constellation": 6,
+      "cost": 8,
+      "note": "Not allowed at C6 or higher",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "clorinde-base",
+      "type": "base",
+      "character": "Clorinde",
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "clorinde-c5",
+      "type": "constellation",
+      "character": "Clorinde",
+      "constellation": 5,
+      "cost": 2,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "clorinde-c6",
+      "type": "constellation",
+      "character": "Clorinde",
+      "constellation": 6,
+      "cost": 8,
+      "note": "Not allowed at C6 or higher",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "cyno-c4",
+      "type": "constellation",
+      "character": "Cyno",
+      "constellation": 4,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "cyno-c5",
+      "type": "constellation",
+      "character": "Cyno",
+      "constellation": 5,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "cyno-c6",
+      "type": "constellation",
+      "character": "Cyno",
+      "constellation": 6,
+      "cost": 8,
+      "note": "Not allowed at C6 or higher",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "flins-c6",
+      "type": "constellation",
+      "character": "Flins",
+      "constellation": 6,
+      "cost": 8,
+      "note": "Not allowed at C6 or higher",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "ineffa-base",
+      "type": "base",
+      "character": "Ineffa",
+      "cost": 2,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "ineffa-c5",
+      "type": "constellation",
+      "character": "Ineffa",
+      "constellation": 5,
+      "cost": 8,
+      "note": "Not allowed at C5 or higher",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "mitya-c2",
+      "type": "constellation",
+      "character": "Mitya",
+      "constellation": 2,
+      "cost": 2,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "mitya-c5",
+      "type": "constellation",
+      "character": "Mitya",
+      "constellation": 5,
+      "cost": 8,
+      "note": "Not allowed at C5 or higher",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "raiden-shogun-base",
+      "type": "base",
+      "character": "Raiden Shogun",
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "raiden-shogun-c1",
+      "type": "constellation",
+      "character": "Raiden Shogun",
+      "constellation": 1,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "raiden-shogun-c5",
+      "type": "constellation",
+      "character": "Raiden Shogun",
+      "constellation": 5,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "varesa-c1",
+      "type": "constellation",
+      "character": "Varesa",
+      "constellation": 1,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "varesa-c5",
+      "type": "constellation",
+      "character": "Varesa",
+      "constellation": 5,
+      "cost": 2,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "varesa-c6",
+      "type": "constellation",
+      "character": "Varesa",
+      "constellation": 6,
+      "cost": 8,
+      "note": "Not allowed at C6 or higher",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "yae-miko-c6",
+      "type": "constellation",
+      "character": "Yae Miko",
+      "constellation": 6,
+      "cost": 8,
+      "note": "Not allowed at C6 or higher",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "alhaitham-base",
+      "type": "base",
+      "character": "Alhaitham",
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "alhaitham-c1",
+      "type": "constellation",
+      "character": "Alhaitham",
+      "constellation": 1,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "alhaitham-c4",
+      "type": "constellation",
+      "character": "Alhaitham",
+      "constellation": 4,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "alhaitham-c5",
+      "type": "constellation",
+      "character": "Alhaitham",
+      "constellation": 5,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "baizhu-base",
+      "type": "base",
+      "character": "Baizhu",
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "baizhu-c1",
+      "type": "constellation",
+      "character": "Baizhu",
+      "constellation": 1,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "baizhu-c3",
+      "type": "constellation",
+      "character": "Baizhu",
+      "constellation": 3,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "baizhu-c4",
+      "type": "constellation",
+      "character": "Baizhu",
+      "constellation": 4,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "baizhu-c5",
+      "type": "constellation",
+      "character": "Baizhu",
+      "constellation": 5,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "emilie-base",
+      "type": "base",
+      "character": "Emilie",
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "emilie-c4",
+      "type": "constellation",
+      "character": "Emilie",
+      "constellation": 4,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "emilie-c5",
+      "type": "constellation",
+      "character": "Emilie",
+      "constellation": 5,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "emilie-c6",
+      "type": "constellation",
+      "character": "Emilie",
+      "constellation": 6,
+      "cost": 8,
+      "note": "Not allowed at C6 or higher",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "kinich-c4",
+      "type": "constellation",
+      "character": "Kinich",
+      "constellation": 4,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "kinich-c5",
+      "type": "constellation",
+      "character": "Kinich",
+      "constellation": 5,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "kinich-c6",
+      "type": "constellation",
+      "character": "Kinich",
+      "constellation": 6,
+      "cost": 8,
+      "note": "Not allowed at C6 or higher",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "lauma-c2",
+      "type": "constellation",
+      "character": "Lauma",
+      "constellation": 2,
+      "cost": 2,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "lauma-c5",
+      "type": "constellation",
+      "character": "Lauma",
+      "constellation": 5,
+      "cost": 8,
+      "note": "Not allowed at C5 or higher",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "nahida-base",
+      "type": "base",
+      "character": "Nahida",
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "nahida-c1",
+      "type": "constellation",
+      "character": "Nahida",
+      "constellation": 1,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "nahida-c4",
+      "type": "constellation",
+      "character": "Nahida",
+      "constellation": 4,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "nahida-c6",
+      "type": "constellation",
+      "character": "Nahida",
+      "constellation": 6,
+      "cost": 2,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "nefer-c4",
+      "type": "constellation",
+      "character": "Nefer",
+      "constellation": 4,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "nefer-c5",
+      "type": "constellation",
+      "character": "Nefer",
+      "constellation": 5,
+      "cost": 2,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "nefer-c6",
+      "type": "constellation",
+      "character": "Nefer",
+      "constellation": 6,
+      "cost": 8,
+      "note": "Not allowed at C6 or higher",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "kamisato-ayato-base",
+      "type": "base",
+      "character": "Kamisato Ayato",
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "kamisato-ayato-c1",
+      "type": "constellation",
+      "character": "Kamisato Ayato",
+      "constellation": 1,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "kamisato-ayato-c4",
+      "type": "constellation",
+      "character": "Kamisato Ayato",
+      "constellation": 4,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "kamisato-ayato-c5",
+      "type": "constellation",
+      "character": "Kamisato Ayato",
+      "constellation": 5,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "columbina-c4",
+      "type": "constellation",
+      "character": "Columbina",
+      "constellation": 4,
+      "cost": 2,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "columbina-c5",
+      "type": "constellation",
+      "character": "Columbina",
+      "constellation": 5,
+      "cost": 8,
+      "note": "Not allowed at C5 or higher",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "furina-base",
+      "type": "base",
+      "character": "Furina",
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "furina-c6",
+      "type": "constellation",
+      "character": "Furina",
+      "constellation": 6,
+      "cost": 8,
+      "note": "Not allowed at C6 or higher",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "sangonomiya-kokomi-base",
+      "type": "base",
+      "character": "Sangonomiya Kokomi",
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "sangonomiya-kokomi-c1",
+      "type": "constellation",
+      "character": "Sangonomiya Kokomi",
+      "constellation": 1,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "sangonomiya-kokomi-c2",
+      "type": "constellation",
+      "character": "Sangonomiya Kokomi",
+      "constellation": 2,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "sangonomiya-kokomi-c3",
+      "type": "constellation",
+      "character": "Sangonomiya Kokomi",
+      "constellation": 3,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "sangonomiya-kokomi-c4",
+      "type": "constellation",
+      "character": "Sangonomiya Kokomi",
+      "constellation": 4,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "sangonomiya-kokomi-c5",
+      "type": "constellation",
+      "character": "Sangonomiya Kokomi",
+      "constellation": 5,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "sangonomiya-kokomi-c6",
+      "type": "constellation",
+      "character": "Sangonomiya Kokomi",
+      "constellation": 6,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "mona-c4",
+      "type": "constellation",
+      "character": "Mona",
+      "constellation": 4,
+      "cost": 1,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "mona-c6",
+      "type": "constellation",
+      "character": "Mona",
+      "constellation": 6,
+      "cost": 1,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "mualani-c4",
+      "type": "constellation",
+      "character": "Mualani",
+      "constellation": 4,
+      "cost": 2,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "mualani-c5",
+      "type": "constellation",
+      "character": "Mualani",
+      "constellation": 5,
+      "cost": 8,
+      "note": "Not allowed at C5 or higher",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "neuvillette-base",
+      "type": "base",
+      "character": "Neuvillette",
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "neuvillette-c6",
+      "type": "constellation",
+      "character": "Neuvillette",
+      "constellation": 6,
+      "cost": 8,
+      "note": "Not allowed at C6 or higher",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "nilou-base",
+      "type": "base",
+      "character": "Nilou",
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "nilou-c1",
+      "type": "constellation",
+      "character": "Nilou",
+      "constellation": 1,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "nilou-c3",
+      "type": "constellation",
+      "character": "Nilou",
+      "constellation": 3,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "nilou-c4",
+      "type": "constellation",
+      "character": "Nilou",
+      "constellation": 4,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "nilou-c5",
+      "type": "constellation",
+      "character": "Nilou",
+      "constellation": 5,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "nilou-c6",
+      "type": "constellation",
+      "character": "Nilou",
+      "constellation": 6,
+      "cost": 3,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "sigewinne-base",
+      "type": "base",
+      "character": "Sigewinne",
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "sigewinne-c1",
+      "type": "constellation",
+      "character": "Sigewinne",
+      "constellation": 1,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "sigewinne-c3",
+      "type": "constellation",
+      "character": "Sigewinne",
+      "constellation": 3,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "sigewinne-c4",
+      "type": "constellation",
+      "character": "Sigewinne",
+      "constellation": 4,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "sigewinne-c5",
+      "type": "constellation",
+      "character": "Sigewinne",
+      "constellation": 5,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "sigewinne-c6",
+      "type": "constellation",
+      "character": "Sigewinne",
+      "constellation": 6,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "tartaglia-base",
+      "type": "base",
+      "character": "Tartaglia",
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "tartaglia-c1",
+      "type": "constellation",
+      "character": "Tartaglia",
+      "constellation": 1,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "tartaglia-c2",
+      "type": "constellation",
+      "character": "Tartaglia",
+      "constellation": 2,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "tartaglia-c4",
+      "type": "constellation",
+      "character": "Tartaglia",
+      "constellation": 4,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "tartaglia-c6",
+      "type": "constellation",
+      "character": "Tartaglia",
+      "constellation": 6,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "vodyanitsa-c2",
+      "type": "constellation",
+      "character": "Vodyanitsa",
+      "constellation": 2,
+      "cost": 2,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "vodyanitsa-c5",
+      "type": "constellation",
+      "character": "Vodyanitsa",
+      "constellation": 5,
+      "cost": 8,
+      "note": "Not allowed at C5 or higher",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "yelan-base",
+      "type": "base",
+      "character": "Yelan",
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "yelan-c6",
+      "type": "constellation",
+      "character": "Yelan",
+      "constellation": 6,
+      "cost": 8,
+      "note": "Not allowed at C6 or higher",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "arlecchino-base",
+      "type": "base",
+      "character": "Arlecchino",
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "arlecchino-c4",
+      "type": "constellation",
+      "character": "Arlecchino",
+      "constellation": 4,
+      "cost": 3,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "arlecchino-c5",
+      "type": "constellation",
+      "character": "Arlecchino",
+      "constellation": 5,
+      "cost": 8,
+      "note": "Not allowed at C5 or higher",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "durin-c2",
+      "type": "constellation",
+      "character": "Durin",
+      "constellation": 2,
+      "cost": 2,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "durin-c5",
+      "type": "constellation",
+      "character": "Durin",
+      "constellation": 5,
+      "cost": 8,
+      "note": "Not allowed at C5 or higher",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "hu-tao-base",
+      "type": "base",
+      "character": "Hu Tao",
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "hu-tao-c1",
+      "type": "constellation",
+      "character": "Hu Tao",
+      "constellation": 1,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "hu-tao-c2",
+      "type": "constellation",
+      "character": "Hu Tao",
+      "constellation": 2,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "hu-tao-c3",
+      "type": "constellation",
+      "character": "Hu Tao",
+      "constellation": 3,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "hu-tao-c4",
+      "type": "constellation",
+      "character": "Hu Tao",
+      "constellation": 4,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "hu-tao-c5",
+      "type": "constellation",
+      "character": "Hu Tao",
+      "constellation": 5,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "hu-tao-c6",
+      "type": "constellation",
+      "character": "Hu Tao",
+      "constellation": 6,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "klee-base",
+      "type": "base",
+      "character": "Klee",
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "klee-c5",
+      "type": "constellation",
+      "character": "Klee",
+      "constellation": 5,
+      "cost": 2,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "klee-c6",
+      "type": "constellation",
+      "character": "Klee",
+      "constellation": 6,
+      "cost": 8,
+      "note": "Not allowed at C6 or higher",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "lyney-base",
+      "type": "base",
+      "character": "Lyney",
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "lyney-c5",
+      "type": "constellation",
+      "character": "Lyney",
+      "constellation": 5,
+      "cost": 2,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "lyney-c6",
+      "type": "constellation",
+      "character": "Lyney",
+      "constellation": 6,
+      "cost": 8,
+      "note": "Not allowed at C6 or higher",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "mavuika-c2",
+      "type": "constellation",
+      "character": "Mavuika",
+      "constellation": 2,
+      "cost": 2,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "mavuika-c5",
+      "type": "constellation",
+      "character": "Mavuika",
+      "constellation": 5,
+      "cost": 8,
+      "note": "Not allowed at C5 or higher",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "nicole-c4",
+      "type": "constellation",
+      "character": "Nicole",
+      "constellation": 4,
+      "cost": 2,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "nicole-c5",
+      "type": "constellation",
+      "character": "Nicole",
+      "constellation": 5,
+      "cost": 8,
+      "note": "Not allowed at C5 or higher",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "yoimiya-base",
+      "type": "base",
+      "character": "Yoimiya",
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "yoimiya-c1",
+      "type": "constellation",
+      "character": "Yoimiya",
+      "constellation": 1,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "yoimiya-c2",
+      "type": "constellation",
+      "character": "Yoimiya",
+      "constellation": 2,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "yoimiya-c3",
+      "type": "constellation",
+      "character": "Yoimiya",
+      "constellation": 3,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "yoimiya-c4",
+      "type": "constellation",
+      "character": "Yoimiya",
+      "constellation": 4,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "yoimiya-c5",
+      "type": "constellation",
+      "character": "Yoimiya",
+      "constellation": 5,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "kamisato-ayaka-base",
+      "type": "base",
+      "character": "Kamisato Ayaka",
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "kamisato-ayaka-c1",
+      "type": "constellation",
+      "character": "Kamisato Ayaka",
+      "constellation": 1,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "kamisato-ayaka-c2",
+      "type": "constellation",
+      "character": "Kamisato Ayaka",
+      "constellation": 2,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "kamisato-ayaka-c3",
+      "type": "constellation",
+      "character": "Kamisato Ayaka",
+      "constellation": 3,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "kamisato-ayaka-c5",
+      "type": "constellation",
+      "character": "Kamisato Ayaka",
+      "constellation": 5,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "kamisato-ayaka-c6",
+      "type": "constellation",
+      "character": "Kamisato Ayaka",
+      "constellation": 6,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "citlali-c6",
+      "type": "constellation",
+      "character": "Citlali",
+      "constellation": 6,
+      "cost": 8,
+      "note": "Not allowed at C6 or higher",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "escoffier-c3",
+      "type": "constellation",
+      "character": "Escoffier",
+      "constellation": 3,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "escoffier-c6",
+      "type": "constellation",
+      "character": "Escoffier",
+      "constellation": 6,
+      "cost": 8,
+      "note": "Not allowed at C6 or higher",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "eula-base",
+      "type": "base",
+      "character": "Eula",
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "eula-c1",
+      "type": "constellation",
+      "character": "Eula",
+      "constellation": 1,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "eula-c2",
+      "type": "constellation",
+      "character": "Eula",
+      "constellation": 2,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "eula-c3",
+      "type": "constellation",
+      "character": "Eula",
+      "constellation": 3,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "eula-c4",
+      "type": "constellation",
+      "character": "Eula",
+      "constellation": 4,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "eula-c5",
+      "type": "constellation",
+      "character": "Eula",
+      "constellation": 5,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "ganyu-base",
+      "type": "base",
+      "character": "Ganyu",
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "ganyu-c1",
+      "type": "constellation",
+      "character": "Ganyu",
+      "constellation": 1,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "ganyu-c2",
+      "type": "constellation",
+      "character": "Ganyu",
+      "constellation": 2,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "ganyu-c3",
+      "type": "constellation",
+      "character": "Ganyu",
+      "constellation": 3,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "ganyu-c4",
+      "type": "constellation",
+      "character": "Ganyu",
+      "constellation": 4,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "ganyu-c5",
+      "type": "constellation",
+      "character": "Ganyu",
+      "constellation": 5,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "lohen-c6",
+      "type": "constellation",
+      "character": "Lohen",
+      "constellation": 6,
+      "cost": 8,
+      "note": "Not allowed at C6 or higher",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "odette-base",
+      "type": "base",
+      "character": "Odette",
+      "cost": 2,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "odette-c5",
+      "type": "constellation",
+      "character": "Odette",
+      "constellation": 5,
+      "cost": 8,
+      "note": "Not allowed at C5 or higher",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "qiqi-c6",
+      "type": "constellation",
+      "character": "Qiqi",
+      "constellation": 6,
+      "cost": 1,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "sandrone-c4",
+      "type": "constellation",
+      "character": "Sandrone",
+      "constellation": 4,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "sandrone-c5",
+      "type": "constellation",
+      "character": "Sandrone",
+      "constellation": 5,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "sandrone-c6",
+      "type": "constellation",
+      "character": "Sandrone",
+      "constellation": 6,
+      "cost": 8,
+      "note": "Not allowed at C6 or higher",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "shenhe-base",
+      "type": "base",
+      "character": "Shenhe",
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "shenhe-c1",
+      "type": "constellation",
+      "character": "Shenhe",
+      "constellation": 1,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "shenhe-c3",
+      "type": "constellation",
+      "character": "Shenhe",
+      "constellation": 3,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "shenhe-c5",
+      "type": "constellation",
+      "character": "Shenhe",
+      "constellation": 5,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "skirk-c4",
+      "type": "constellation",
+      "character": "Skirk",
+      "constellation": 4,
+      "cost": 2,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "skirk-c5",
+      "type": "constellation",
+      "character": "Skirk",
+      "constellation": 5,
+      "cost": 8,
+      "note": "Not allowed at C5 or higher",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "wriothesley-c4",
+      "type": "constellation",
+      "character": "Wriothesley",
+      "constellation": 4,
+      "cost": 0,
+      "note": "",
+      "added_by": null,
+      "added_at": null
+    },
+    {
+      "id": "wriothesley-c6",
+      "type": "constellation",
+      "character": "Wriothesley",
+      "constellation": 6,
+      "cost": 8,
+      "note": "Not allowed at C6 or higher",
       "added_by": null,
       "added_at": null
     }
